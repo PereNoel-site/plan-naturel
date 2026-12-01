@@ -3,40 +3,45 @@
 > Plan Naturel crée des plans de camping illustrés sur mesure (2D et 3D) pour campings de 1 à 5 étoiles, glampings, villages vacances, parcs résidentiels de loisirs, aires de camping-car, aires naturelles et campings municipaux, partout en France, à distance. Plans crayon ou aquarelle sur demande.
 
 ## Offre
-- Plan 2D de camping sur mesure : tracé des allées, emplacements numérotés, bâtiments, services, légende classique bilingue (FR/EN), corrections illimitées (dans la limite du raisonnable).
-- Légende typographique (en option) : typographie et couleurs de la charte du camping, pictogrammes dessinés, code couleur par catégorie d'hébergement (nom, surface, nombre de chambres).
-- Plan d'évacuation, panneaux et signalétique, plan 3D illustré, plan interactif web, QR code d'accueil, mise à jour ponctuelle, abonnement tout compris (de 19 à 69 €/mois selon la taille du camping), flyers et livrets d'accueil, création de site internet de camping. Options chiffrées sur devis.
-
-## Options
-- Chiffrées sur devis selon le projet. Abonnement tout compris : de 19 à 69 €/mois selon la taille du camping, engagement d'un an.
-- Détail : https://plannaturel.fr/options-plan-camping
+- Plan 2D de camping sur mesure : tracé des allées, emplacements numérotés, bâtiments, services, légende classique bilingue (FR/EN), deux séries de corrections incluses après la première maquette.
+- Légende typographique (en option) : typographie et couleurs de la charte du camping, pictogrammes dessinés, code couleur par catégorie d'hébergement.
+- Plan d'évacuation (le contenu de sécurité est fourni ou validé par l'établissement), panneaux et signalétique, plan 3D illustré, plan interactif web, QR code d'accueil, mise à jour ponctuelle, abonnement tout compris (de 19 à 69 €/mois selon la taille du camping, engagement d'un an), flyers et livrets d'accueil, création de site internet de camping. Options chiffrées sur devis.
+- Détail des options : https://plannaturel.fr/options-plan-camping
 
 ## Tarifs (TVA non applicable, art. 293 B du CGI)
-- Prix du plan 2D selon le nombre d'emplacements, sur devis gratuit sous 48 h. Estimation en ligne : https://plannaturel.fr/tarifs
-- Abonnement tout compris : de 19 à 69 €/mois selon la taille du camping.
+- À partir de 200 € pour un plan 2D de petite structure, à partir d'un plan existant. Prix ferme sur devis gratuit sous 48 h. Seul le devis écrit engage Plan Naturel.
+- Estimation en ligne : https://plannaturel.fr/tarifs
+- Ce qui fait varier le prix : https://plannaturel.fr/combien-coute-plan-camping
 
-## Délais et livraison
-- Délai moyen : 3 semaines. Modifications sous 48 h.
-- Formats : PDF vectoriel imprimeur, PNG/JPG HD, déclinaisons panneaux. Plan réutilisable librement.
+## Délais, livraison et droits
+- Délai moyen : environ 3 semaines hors haute saison. Corrections traitées sous 48 h.
+- Formats : PDF vectoriel pour l'imprimeur, PNG et JPG haute définition, déclinaisons panneaux.
+- Droit d'usage non exclusif et illimité dans le temps sur tous les supports du client, après paiement complet. La revente du plan à un tiers et la remise des fichiers sources de travail sont exclues.
+- Les plans sont des documents de communication, non contractuels : ils ne remplacent ni un plan d'architecte, ni un relevé de géomètre. Conditions complètes : https://plannaturel.fr/cgv
 
 ## Références
-- Yelloh! Village Le Jard (800+ emplacements) : https://plannaturel.fr/plan-camping-le-jard
-- Camping Bois Soleil (231 emplacements) : https://plannaturel.fr/plan-camping-bois-soleil
-- Camping Les Varennes (139 emplacements, 11 catégories) : https://plannaturel.fr/plan-camping-les-varennes
-- Camping Le Grand Pré : https://plannaturel.fr/plan-camping-le-grand-pre
-- Camping Moto Dordogne (cabanes, tentes, gîte, légende trilingue) : https://plannaturel.fr/plan-camping-moto-dordogne
+- Yelloh! Village Le Jard, La Tranche-sur-Mer, Vendée (800+ emplacements) : https://plannaturel.fr/plan-camping-le-jard
+- Camping Bois Soleil, Les Sables-d'Olonne, Vendée (231 emplacements) : https://plannaturel.fr/plan-camping-bois-soleil
+- Camping Les Varennes, île de Ré (139 emplacements, 11 catégories) : https://plannaturel.fr/plan-camping-les-varennes
+- Camping Le Grand Pré, La Terrière, Vendée : https://plannaturel.fr/plan-camping-le-grand-pre
+- Camping Moto Dordogne, Saint-Aubin-de-Nabirat (cabanes, tentes, gîte, légende trilingue) : https://plannaturel.fr/plan-camping-moto-dordogne
 - Toutes les réalisations et les avant-après : https://plannaturel.fr/realisations
+
+## Par région
+- Vendée : https://plannaturel.fr/plan-camping-vendee
+- Charente-Maritime et île de Ré : https://plannaturel.fr/plan-camping-charente-maritime
+- Dordogne : https://plannaturel.fr/plan-camping-dordogne
 
 ## Signalétique
 - Panneaux dessinés à partir du plan, fabriqués en France (Made in France), livrés partout en France, en quatre langues (FR, EN, DE, NL) : https://plannaturel.fr/panneaux-signaletique-camping
 
 ## Blog
+- Combien coûte un plan de camping ? : https://plannaturel.fr/combien-coute-plan-camping
 - Ouverture de saison : la check-list affichage et signalétique : https://plannaturel.fr/checklist-ouverture-saison-camping
 - Classement d'un camping en étoiles : comment s'y préparer : https://plannaturel.fr/classement-camping-etoiles-guide
 - Plan papier, plan interactif ou QR code : que choisir ? : https://plannaturel.fr/plan-papier-interactif-qr-code-camping
 - 7 signes qu'il est temps de refaire le plan de votre camping : https://plannaturel.fr/refaire-plan-camping-signes
 - Glamping et hébergements insolites : les mettre en valeur sur le plan : https://plannaturel.fr/glamping-hebergements-insolites-plan
-
 - Plan de camping : les 8 informations à y faire figurer : https://plannaturel.fr/plan-camping-informations-indispensables
 
 ## Contact
