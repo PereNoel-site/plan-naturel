@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fdfcfa">
+<title>Plan de camping illustré : la signalétique espace par espace | Plan Naturel</title>
+<link rel="canonical" href="https://plannaturel.fr/plan-accueil-signaletique">
+<meta name="description" content="Plan de camping illustré interactif : un camping en coteau sur 4 paliers. Cliquez sur chaque espace, de l'entrée à la mini-ferme, pour découvrir sa signalétique. Un exemple réalisé par Plan Naturel.">
+<meta property="og:title" content="Plan de camping illustré interactif | Plan Naturel">
+<meta property="og:description" content="Explorez un camping en coteau sur 4 paliers : bâtiments, piscine, allées et toute la signalétique, espace par espace.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{color-scheme:light;--bg:light-dark(#fdfcfa,#1c1b18);--panel:light-dark(#f6f4ef,#26241f);--card:light-dark(#fff,#2e2b25);--ink:light-dark(#3b362e,#ede7dc);--muted:light-dark(#766f63,#a9a193);--line:light-dark(rgba(59,54,46,.13),rgba(237,231,220,.14));--accent:#b37c55;--accd:light-dark(#8a5e3e,#d9a07a);--sage:#4e5644}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Karla',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+header{padding:20px max(3vw,16px) 8px;display:flex;flex-wrap:wrap;align-items:end;gap:10px 24px}
+h1{font:500 clamp(26px,3.2vw,38px)/1.05 'Newsreader',Georgia,serif;margin:0;text-wrap:balance}
+h1 em{color:var(--accd)}
+.sub{color:var(--muted);margin:4px 0 0;font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;padding:8px max(3vw,16px) 28px}
+.embedded header{display:none}
+.embedded main{padding:14px}
+.board{background:var(--panel);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.fig{border-radius:16px;overflow:hidden;line-height:0}
+.fig svg{width:100%;height:auto;max-height:calc(100vh - 190px);display:block}
+.embedded .fig svg{max-height:calc(100vh - 120px)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 4px}
+.bar p{margin:0;color:var(--muted);font-size:14px;flex:1 1 260px}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 15px;min-height:42px;font-size:14px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fdfcfa}
+.btn:focus-visible,.lg button:focus-visible,.add:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+aside{background:var(--panel);border-radius:24px;padding:18px 14px;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.scroll{overflow-y:auto;flex:1;padding:0 2px}
+.sec{font-size:12.5px;font-weight:700;color:var(--sage);margin:0 6px 8px}
+.lg{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.lg button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:10px;cursor:pointer;font-size:14.5px;min-height:38px}
+.lg button:hover,.lg button.on{background:var(--bg)}
+.lg span{margin-left:auto;font-size:12px;color:var(--muted)}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font:700 11.5px/24px 'Karla',sans-serif;text-align:center}
+.lvls{margin:14px 6px 0;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted);display:grid;gap:4px}
+.lvls span{display:flex;gap:8px;align-items:center}
+.lvls s{text-decoration:none;flex:none;width:16px;height:10px;border-radius:3px;background:var(--c)}
+.back{border:0;background:none;color:var(--accd);font-weight:600;padding:4px 6px;min-height:36px}
+.cat{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--c);margin:6px 6px 0}
+.cat i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.fiche h2{font:500 26px/1.1 'Newsreader',Georgia,serif;margin:6px 6px 8px}
+.fiche .intro{margin:0 6px 14px;font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px}
+.thumb{width:64px;height:64px;border-radius:12px;background:var(--panel);display:grid;place-items:center}
+.thumb svg{width:50px;height:50px}
+.card h3{font:500 16.5px/1.25 'Newsreader',Georgia,serif;margin:0 0 2px}
+.card p{margin:0 0 8px;font-size:13px;color:var(--muted);line-height:1.45}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;color:var(--muted);background:var(--panel);border-radius:8px;padding:2px 8px}
+.add{border:1px solid var(--accent);color:var(--accd);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;min-height:34px}
+.add.on{background:var(--accent);color:#fdfcfa}
+.sel{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;display:grid;gap:8px}
+.sel .btn{width:100%}
+.sel b{background:var(--accent);color:#fff;border-radius:9px;padding:0 7px;margin-left:6px;font-size:12.5px}
+.seltot{font-size:13.5px;color:var(--muted);padding:0 6px}.seltot b{color:var(--ink);font-size:16px}
+.price{font:600 15px 'Karla',sans-serif;color:var(--accd);white-space:nowrap}
+.price small{font-size:11.5px;color:var(--muted);font-weight:500}
+.packs{display:grid;gap:8px;margin:0 0 16px}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pack h3{font:500 16.5px/1.2 'Newsreader',Georgia,serif;margin:0 0 2px}
+.pack p{margin:0 0 8px;font-size:13px;color:var(--muted);line-height:1.45}
+.pack .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pack s{color:var(--muted);font-size:12.5px;margin-right:6px}
+.badge{display:inline-block;background:#e7efdc;color:#4e5644;border-radius:8px;padding:1px 7px;font-size:11.5px;font-weight:700;margin-left:6px}
+.zpack{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px dashed var(--accent);border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.zpack span{font-size:13px;color:var(--muted)}
+.dqg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:12px}
+.dqz{font-weight:700;font-size:13.5px;margin:10px 0 4px}
+.dql{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 10px;align-items:center;font-size:13.5px;padding:5px 0;border-bottom:1px solid var(--line)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{border:0;background:none;width:30px;height:30px;font-size:16px}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.rm{border:0;background:none;color:var(--muted);font-size:18px;width:30px;height:30px}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:12px;font-size:14px}
+.tot .g{font-weight:700;font-size:17px;border-top:1px solid var(--line);padding-top:6px}
+.tot .d{color:#4e7a3e}
+#dqForm{display:grid;gap:8px;align-content:start}
+#dqForm label{display:grid;gap:3px;font-size:13px;font-weight:600}
+#dqForm input,#dqForm textarea{font:16px 'Karla',sans-serif;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink)}
+#dqForm input:focus-visible,#dqForm textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.note2{font-size:12.5px;color:var(--muted);margin:0}
+@media(max-width:760px){.dqg{grid-template-columns:1fr}}
+#selBox{display:none;gap:8px}
+#selBox.open{display:grid}
+#selBox textarea{width:100%;height:150px;border:1px solid var(--line);border-radius:12px;padding:8px;font:12.5px/1.45 ui-monospace,Menlo,monospace;background:var(--card);color:var(--ink);resize:vertical}
+.msg{font-size:13px;color:var(--sage);font-weight:600;min-height:1em}
+.pin{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}.pin:focus{outline:none}.pin:focus-visible rect{stroke-width:.7}
+.pin .d{transition:transform .2s}
+.pin.hl .d{transform:scale(1.3);transform-box:fill-box;transform-origin:center}
+.pin.hl rect{stroke-width:.5}
+dialog{border:0;border-radius:20px;padding:18px;max-width:min(1100px,94vw);width:min(1000px,94vw);max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(40,36,30,.45)}
+dialog img{width:100%;height:auto;border-radius:10px;display:block;margin:10px 0}
+dialog h2{font:500 24px 'Newsreader',Georgia,serif;margin:0}
+dialog p{margin:4px 0 0;color:var(--muted);font-size:14px}
+@media(max-width:960px){main{grid-template-columns:1fr}aside{position:static;max-height:none}.fig svg{max-height:none}.embedded .fig svg{max-height:none}}
+@media(prefers-reduced-motion:reduce){.pin .d{transition:none}}
+@media(min-width:961px){main{height:max(560px,100vh);grid-template-rows:minmax(0,1fr)}.board{min-height:0}.fig{flex:1;min-height:0}.fig svg,.embedded .fig svg{height:100%;max-height:none}aside{position:static;align-self:stretch;max-height:none;min-height:0}.scroll{min-height:0}}
+main{grid-template-columns:minmax(0,1fr) 308px;gap:14px;padding:14px}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
+.board{position:relative;padding:0;overflow:hidden;background:linear-gradient(#cfe5ec,#f3efe2 55%,#efe6d3)}
+.fig{border-radius:0}
+aside{padding:14px 12px}
+.sec{font-size:12px}
+.pack{padding:8px 11px}
+.pack h3{font-size:15px}
+.pack p{font-size:12px;margin-bottom:6px;line-height:1.4}
+.price{font-size:14px}
+.btn{font-size:13px;min-height:38px;padding:6px 13px}
+.add{font-size:12.5px;min-height:32px}
+.pin .l rect{fill-opacity:.58;stroke-opacity:.7;transition:fill-opacity .25s}
+.pin:hover .l rect,.pin.hl .l rect{fill-opacity:1;stroke-opacity:1}
+.pin:hover .l,.pin.hl .l{filter:drop-shadow(0 0 5px #ffe08a) drop-shadow(0 0 2px #fff)}
+.embedded .pn-p,.embedded .pn-l{display:none!important}
+</style>
+</head>
+<body>
+<script>if(window.self!==window.top)document.body.classList.add("embedded")</script>
+<p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Plan de camping illustré interactif réalisé par Plan Naturel : un camping en coteau sur 4 paliers. Cliquez sur chaque espace (entrée, réception, sanitaires, espace aquatique, jeux, restauration, hébergements, mini-ferme) pour voir la signalétique adaptée.</p>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Plan de camping illustré : la signalétique espace par espace</h1>
+<main>
+  <section class="board">
+    <div class="fig" id="fig"></div>
+  </section>
+  <aside>
+    <p style="margin:0 6px 10px;flex:none;font:500 16px/1.3 'Newsreader',Georgia,serif">Cliquez un espace pour voir ses supports de signalétique.</p>
+    <button class="btn" id="bLbl" style="margin-bottom:12px;flex:none">Masquer les noms</button>
+    <div class="scroll" id="side"></div>
+    <div class="sel">
+      <div class="seltot" id="selTot">Aucun support retenu</div>
+      <button class="btn pri" id="bSel">Ma sélection &amp; devis<b id="selN">0</b></button>
+    </div>
+  </aside>
+</main>
+<dialog id="dq" aria-labelledby="dqT">
+  <div class="bar" style="padding:0"><div style="flex:1"><h2 id="dqT">Ma sélection &amp; demande de devis</h2><p>Prix unitaires indicatifs HT, pose non comprise. Le devis définitif est établi par Plan Naturel.</p></div><button class="btn" id="dqClose">Fermer</button></div>
+  <div class="dqg">
+    <div><div id="dqList"></div><div id="dqSum"></div></div>
+    <form id="dqForm" novalidate>
+      <div class="sec" style="margin:0 0 6px">Vos coordonnées</div>
+      <label>Nom et prénom *<input id="fN" autocomplete="name" required></label>
+      <label>Nom du camping<input id="fC" autocomplete="organization"></label>
+      <label>E-mail *<input id="fE" type="email" autocomplete="email" required></label>
+      <label>Téléphone<input id="fT" type="tel" autocomplete="tel"></label>
+      <label>Message<textarea id="fM" rows="3" placeholder="Délais, quantités, nombre d'emplacements…"></textarea></label>
+      <p class="msg" id="dqMsg" role="status"></p>
+      <button class="btn pri" type="submit">Envoyer la demande à Plan Naturel</button>
+      <button class="btn" type="button" id="bCopy">Copier le texte du devis</button>
+      <p class="note2">La demande s’ouvre dans votre messagerie, prête à partir vers <b>contact@plannaturel.fr</b>. Si rien ne s’ouvre, copiez le texte et envoyez-le à cette adresse.</p>
+    </form>
+  </div>
+</dialog>
+<script>
+{
+/* ---------- Données ---------- */
+const CAT={terrain:'#5f6d4c',accueil:'#b37c55',sanit:'#5f86a0',aqua:'#4b9aa2',loisirs:'#c4953a',resto:'#a0605f',eco:'#7d9a4c',secu:'#bf5545',hotel:'#7b7199',crea:'#a5778a',nature:'#4f8a78'};
+const CATN={terrain:'Signalétique terrain',accueil:'Réception',sanit:'Sanitaires, laverie & animaux',aqua:'Espace aquatique',loisirs:'Jeux & animations',resto:'Restauration & bar',eco:'Éco-gestes & tri',secu:'Sécurité',hotel:'Hôtels & gîtes',crea:'Création & décoration',nature:'Espaces naturels'};
+const SUP=[{"id": "entree", "intro": "Premier contact avec vos clients : l'entrée doit être repérable depuis la route, porter votre identité et afficher les informations obligatoires.", "items": [["Enseigne & totem d'entrée", "Totem double face aux couleurs du camping, visible de loin depuis la route d'accès.", "Alu composite 3 mm · H 2,5 à 4 m", ""], ["Lettres découpées", "Nom du camping en relief sur muret, portique ou façade.", "PVC 10 mm ou alu · pose à entretoises", ""], ["Bi-mâts bois ou alu", "Panneau « Bienvenue » encadré par deux mâts, parfait en bord d'allée.", "Bois ou aluminium · sur mesure", ""], ["Panneau d'entrée avec vitrine", "Plan, tarifs et arrêtés sous vitrine fermant à clé, à l'abri de la pluie.", "Vitrine extérieure · A3 à 4×A4", ""], ["Panneau d'entrée & tarifs", "Tarifs de la saison et informations pratiques affichés dès l'entrée.", "Alu composite 3 mm", ""], ["Pavillons & voiles personnalisés", "Beach flags et oriflammes au logo pour signaler l'entrée.", "Voile imprimée · mât + pied", ""], ["Ouvert / Fermé · Complet", "Plaque réversible ou réglette pour informer les arrivants en un coup d'œil.", "Alu ou PVC · réversible", ""], ["Signalisation routière intérieure", "Limitation 10 km/h, stop, sens interdit au passage de la barrière.", "Panneau réglementaire · Ø 400 mm", "secu"]]}, {"id": "accueil", "intro": "Le bâtiment d'accueil concentre l'information pratique : horaires, services, classement et numéros utiles.", "items": [["Enseigne « Réception »", "Lettrage de façade et enseigne drapeau perpendiculaire, repérable depuis l'allée.", "Lettres découpées ou caisson", ""], ["Panonceau de classement", "Panonceau officiel étoilé à apposer près de l'entrée de la réception.", "Format réglementaire", ""], ["Horaires d'ouverture", "Horaires d'accueil sur la porte ou la vitrine, en français et en anglais.", "Adhésif vitrophanie", ""], ["Services & prestations", "Wi-Fi, paiement par carte, location de vélos, dépôt de pain : tout en pictogrammes.", "Plaque pictos · bilingue", ""], ["Accessibilité PMR", "Signalement du comptoir adapté, de la place réservée et du cheminement accessible.", "Picto + plaque", ""], ["Numéros d'urgence", "SAMU, pompiers, médecin et pharmacie de garde à portée de main.", "Plaque alu ou adhésif", ""], ["Plan de comptoir", "Plan illustré en bloc A4/A3 à remettre à chaque client à son arrivée.", "Bloc détachable · 50 ou 100 feuilles", ""], ["Vitrines de réception", "Vitrines murales pour la météo, les excursions et les infos du jour.", "Vitrine intérieure · A4 à 6×A4", ""], ["Tableau à clés & porte-clés", "Tableau personnalisé et porte-clés numérotés aux couleurs du camping.", "Sur mesure · impression ou gravure", "crea"], ["Boîtes aux lettres 3 à 12 cases", "Boîtes à courrier personnalisées pour les résidents et les locatifs.", "3 à 12 cases", "crea"], ["Tapis de sol personnalisé", "Tapis d'entrée au logo du camping devant la réception.", "Tapis imprimé · sur mesure", "crea"], ["Rénovation du comptoir", "Habillage adhésif du comptoir d'accueil aux couleurs du camping.", "Adhésif rénovation", "crea"]]}, {"id": "parking", "intro": "Organisez le stationnement des visiteurs, des camping-cars et des véhicules électriques avant la barrière.", "items": [["Panneau Parking visiteurs", "Indication du parking et des règles de stationnement.", "Alu composite 3 mm", ""], ["Aire de camping-car", "Services de vidange et d'eau, tarifs et consignes de l'aire.", "Panneau sur poteaux", ""], ["Recharge électrique", "Signalisation des places de recharge et mode d'emploi des bornes.", "Picto VE + consignes", "secu"], ["Stop-trottoir", "Chevalet extérieur pour le message du jour ou les offres du moment.", "Double face · interchangeable", ""], ["Accès camping", "« Accès réservé aux résidents », « Ne pas stationner devant la barrière ».", "Panneau réglementaire", ""]]}, {"id": "fleche", "intro": "Au carrefour principal, un fléchage clair et un grand plan « Vous êtes ici » évitent aux vacanciers de se perdre.", "items": [["Fléchage directionnel", "Mâts multi-lames vers chaque service, avec code couleur par catégorie.", "Lames alu · mât bois ou alu", ""], ["Bloc plan « Vous êtes ici »", "Grand plan illustré du camping sur pupitre ou bi-mâts.", "Alu composite · jusqu'à 2 m", ""], ["Dessin de plan", "Création ou refonte du plan illustré, décliné sur tous les supports.", "Création graphique · vectoriel", ""], ["Mobilier extérieur", "Supports et mobilier aux couleurs du camping le long des allées.", "Bois ou aluminium", ""]]}, {"id": "snack", "intro": "Un espace de restauration doit donner envie : enseigne visible, cartes lisibles et terrasse soignée.", "items": [["Enseigne bar / snack", "Lettrage de façade ou caisson rétroéclairé visible depuis la terrasse.", "Lettres découpées ou caisson", ""], ["Ardoises & menus muraux", "Ardoises effaçables pour le plat du jour, encadrées bois.", "Ardoise · cadre bois", ""], ["Menus & sets de table", "Mise en page des cartes, menus et sets de table à votre image.", "Création graphique + impression", ""], ["Épicerie & dépôt de pain", "Horaires, commandes de pain et produits disponibles.", "Adhésif ou plaque", ""], ["Décoration de vitrages", "Vitrophanie décorative sur les baies vitrées du bar.", "Adhésif dépoli ou couleur", ""], ["Voiles & parasols personnalisés", "Ombrage de terrasse au logo du camping.", "Voile imprimée", "crea"], ["Rénovation des tables", "Plateaux de tables relookés par adhésif résistant, assortis au bar.", "Adhésif anti-rayures", "crea"]]}, {"id": "piscine", "intro": "Affichages obligatoires, sécurité des baigneurs et informations claires pour chaque bassin.", "items": [["Règlement de la piscine", "Règlement intérieur complet, affiché à l'entrée de l'espace aquatique.", "Alu composite · bilingue", ""], ["Profondeurs de bassins", "Plaquettes et adhésifs de margelle indiquant la profondeur.", "Adhésif antidérapant", ""], ["Pataugeoire & jeux d'eau", "Tranche d'âge, surveillance parentale obligatoire.", "Alu composite 3 mm", ""], ["Toboggan", "Consignes d'utilisation, taille minimum, un seul à la fois.", "Panneau sur poteaux", ""], ["Espace bien-être", "Consignes et horaires du spa, sauna ou hammam.", "Plaque intérieure", ""], ["Interdictions & pictos", "Shorts de bain interdits, plongeon interdit, pas de verre.", "Pictos découpés", ""], ["Bâches brise-vue", "Bâches personnalisées sur la clôture du bassin.", "Bâche PVC à œillets", ""]]}, {"id": "jeux", "intro": "La signalisation d'une aire de jeux est encadrée : âges, responsable et numéros d'urgence doivent figurer.", "items": [["Panneau aire de jeux réglementaire", "Tranches d'âge, exploitant, numéros d'urgence.", "Alu composite 3 mm", ""], ["Pictos par structure", "Âge conseillé sur chaque jeu (toboggan, balançoires…).", "Plaquettes · vis inox", ""], ["Panneau passe-tête", "Panneau photo souvenir pour les familles.", "Alu ou PVC découpé", ""]]}, {"id": "petanque", "intro": "Un petit plus apprécié : le compteur de score et un panneau de terrain aux couleurs du camping.", "items": [["Compteur de score", "Tableau à curseurs pour suivre les parties.", "Alu composite · curseurs", ""], ["Panneau du boulodrome", "Nom du terrain, horaires et prêt de boules à l'accueil.", "Alu composite 3 mm", ""], ["Fléchage boulodrome", "Lame directionnelle depuis les allées principales.", "Lame alu", ""]]}, {"id": "sanitaires", "intro": "Signalétique intérieure et extérieure du bloc sanitaire, pictogrammes et éco-gestes au quotidien.", "items": [["Pictos Hommes / Femmes / PMR en découpe", "Pictogrammes découpés à la forme, posés sur porte ou façade.", "Découpe PVC ou alu", ""], ["Pictogrammes standards", "Plaques pictos prêtes à poser : douches, lavabos, vaisselle, lessive.", "Plaques alu ou PVC", ""], ["Identification du bloc", "Nom ou numéro du bloc sanitaire en lettres sur la façade.", "Lettres découpées", ""], ["Éco-gestes eau & lumière", "« Économisons l'eau », « Éteignez en sortant » sur les miroirs et les interrupteurs.", "Adhésifs · bilingues", "eco"], ["Chevalets de nettoyage", "« Nettoyage en cours », « Sol glissant ».", "Chevalet pliant", ""], ["Vidoir WC chimiques", "Consignes de vidange des cassettes et pictogrammes.", "Alu composite", ""], ["Espace bébé & bacs à vaisselle", "Pictos table à langer, plonge, lavoir.", "Plaquettes pictos", ""]]}, {"id": "laverie", "intro": "Machines, tarifs et horaires : une laverie bien signalée, c'est moins de questions à l'accueil.", "items": [["Enseigne laverie", "Identification du local en façade.", "Lettres découpées ou plaque", ""], ["Mode d'emploi des machines", "Étapes illustrées, tarifs des jetons, lessive.", "Plaque intérieure · bilingue", ""], ["Horaires & consignes", "Horaires d'ouverture et règles d'utilisation.", "Adhésif", ""], ["Éco-gestes laverie", "Charge pleine, programme éco, séchage à l'air.", "Adhésifs", "eco"]]}, {"id": "animation", "intro": "Mettez en avant le programme de la semaine et les événements du camping.", "items": [["Vitrine d'animations & magnets", "Vitrine aimantée pour changer le programme de la semaine en un instant.", "Vitrine aimantée", ""], ["Vitrines vierges ou à fond personnalisé", "Vitrines à affichage libre, fond uni ou décoré à vos couleurs.", "Vitrine extérieure · fermant à clé", ""], ["Vitrine avec pochettes", "Pochettes intégrées pour glisser plannings et fiches sans punaises.", "Vitrine + pochettes A4", ""], ["Kit de magnets d'activités", "Magnets illustrés : aquagym, soirée, tournoi, club enfants…", "Magnets personnalisés", ""], ["Panneau d'animations", "Programme de la semaine sur grand panneau extérieur.", "Alu composite", ""], ["Bâche événementielle", "Bâche grand format pour les soirées et la scène.", "Bâche PVC à œillets", ""]]}, {"id": "emplacements", "intro": "Numérotation lisible des emplacements et des mobil-homes, consignes de vie sur place.", "items": [["Numérotation des emplacements", "Bornes ou plaquettes numérotées, couleur selon le type d'emplacement.", "Borne bois ou plaque alu", ""], ["Numéros des locatifs", "Plaques numérotées sur chaque mobil-home ou chalet.", "Plaque alu ou PVC", ""], ["Propreté des locatifs", "Chevalet « logement nettoyé et contrôlé » à l'arrivée.", "Chevalet de table", ""], ["Animaux", "Chiens tenus en laisse, distributeurs de sacs, espace canin.", "Plaque + picto", ""], ["Consignes barbecue", "Barbecue autorisé ou interdit, zones de grillades.", "Picto réglementaire", "secu"], ["Décoration des locatifs", "Adhésifs décoratifs et rénovation des portes des mobil-homes.", "Adhésif rénovation", "crea"], ["Décoration extérieure", "Silhouettes, fresques et panneaux décoratifs pour habiller les espaces verts.", "Alu découpé ou bâche", "crea"]]}, {"id": "tri", "intro": "Aidez vos vacanciers à bien trier : consignes par flux, compostage et sensibilisation.", "items": [["Panneaux de tri sélectif", "Consignes par flux, illustrées et bilingues.", "Alu composite 3 mm", ""], ["Adhésifs pour conteneurs", "Consignes directement sur chaque bac.", "Adhésif extérieur", ""], ["Compostage", "Ce qui va (et ne va pas) au composteur.", "Panneau sur poteaux", ""], ["Panneaux éco-responsables", "Sensibilisation à la biodiversité et aux bons gestes.", "Alu ou bois", ""]]}, {"id": "secu", "intro": "Affichages réglementaires : point de rassemblement, consignes d'évacuation, risques et secours.", "items": [["Point de rassemblement", "Panneau normalisé, visible de jour comme de nuit.", "Alu composite · réflectorisé", ""], ["Consignes & plan d'évacuation", "Plan et consignes de sécurité par zone.", "Plaque alu ou adhésif", ""], ["Risques incendie & inondation", "Cahier de prescriptions et affichage obligatoire.", "Format réglementaire", ""], ["Vidéosurveillance · Interdiction de fumer", "Pictos réglementaires d'information.", "Picto adhésif ou plaque", ""], ["Gaz & locaux techniques", "Signalétique des locaux à risque.", "Plaque alu", ""], ["Secours & urgences", "Extincteur, défibrillateur, trousse de secours.", "Pictos photoluminescents", ""], ["Règlement intérieur officiel", "Règlement type des terrains de camping, à afficher à l'entrée et à l'accueil.", "Format réglementaire · bilingue", ""]]}, {"id": "hotel", "intro": "Pour les hôtels, gîtes et résidences de vacances : on y retrouve toute la signalétique, de la façade jusqu'aux chambres, du hall jusqu'aux chambres.", "items": [["Signalétique d'extérieur", "Enseigne de façade, plaque d'entrée et panonceau de classement.", "Lettres découpées · plaque alu", ""], ["Signalétique d'intérieur", "Fléchage des couloirs, des étages et des espaces communs.", "Plaques murales · drapeaux", ""], ["Numéros de chambre", "Plaques de porte numérotées, assorties à la décoration.", "Plexi, alu ou bois", ""], ["Chambre", "Accroche-portes, consignes, Wi-Fi et informations pratiques.", "Carton ou PVC · chevalets", ""], ["Livret d'accueil", "Livret de bienvenue imprimé pour chaque chambre ou gîte.", "Création + impression", "crea"], ["Piscine & espace bien-être", "Règlement, horaires et consignes de l'espace détente.", "Plaque intérieure", "aqua"], ["Restauration / bar", "Horaires du petit-déjeuner, cartes et ardoises du bar.", "Ardoise · plaque", "resto"], ["Sécurité", "Plan d'évacuation derrière chaque porte, consignes incendie.", "Format réglementaire", "secu"], ["Décoration", "Adhésifs muraux, tableaux et cadres photo pour couloirs et chambres.", "Adhésif · toile · cadre", "crea"], ["Tapis de sol", "Tapis d'accueil au logo dans le hall d'entrée.", "Tapis imprimé", "crea"]]}, {"id": "ferme", "intro": "Le coin préféré des enfants : présentez les animaux et rappelez les bons gestes autour des enclos.", "items": [["Fiches des animaux", "Nom, race et anecdotes pour chaque enclos, illustrées et bilingues.", "Alu composite 3 mm", ""], ["Consignes de la ferme", "Ne pas nourrir, refermer le portail, se laver les mains.", "Pictos + texte", ""], ["Horaires de nourrissage", "Rendez-vous quotidiens avec l'animateur.", "Ardoise ou plaque", ""], ["Portique d'entrée", "Arche en bois avec le nom de la ferme.", "Bois · sur mesure", "terrain"], ["Chiens & animaux de compagnie", "Rappel des règles pour les chiens aux abords des enclos.", "Picto réglementaire", ""]]}, {"id": "atelier", "intro": "Tout ce qui fait l'identité du camping au-delà des panneaux : création graphique, rénovation, décoration et équipements.", "items": [["Identité visuelle", "Création ou refonte du logo et de la charte du camping.", "Logo · charte graphique", ""], ["Cartes de visite & papier en-tête", "Papeterie assortie pour l'accueil et la direction.", "Impression", ""], ["Dépliants, brochures & flyers", "Brochure de saison, dépliant tarifs, flyers d'animations.", "Mise en page + impression", ""], ["Cartes de vœux", "Cartes de fin d'année pour vos clients fidèles et partenaires.", "Création + impression", ""], ["Vectorisation", "Remise au propre d'un logo ou d'un plan existant, prêt à imprimer.", "Fichiers vectoriels", ""], ["Rénovation portes, comptoirs & tables", "Habillage adhésif pour redonner vie au mobilier sans le remplacer.", "Adhésif rénovation", ""], ["Décoration de vitrages", "Vitrophanie décorative ou dépolie pour les baies vitrées.", "Adhésif dépoli ou couleur", ""], ["Décoration extérieure", "Fresques, silhouettes et panneaux décoratifs.", "Alu découpé · bâche", ""], ["Cadres photo", "Cadres décoratifs pour les espaces communs.", "Alu · toile", ""], ["Tapis de sol", "Tapis d'entrée personnalisés au logo.", "Tapis imprimé", ""], ["Accessoires de pose", "Poteaux, colliers, fixations et entretoises pour installer les supports.", "Visserie inox · poteaux", ""], ["Voiles & pavillons", "Voiles personnalisées et pavillons standards ou à vos couleurs.", "Voile imprimée · mât", ""], ["Stop-trottoir", "Chevalet double face pour les promotions de la boutique.", "Double face", ""]]}, {"id": "nature", "intro": "Étang, sentiers et sous-bois : informer, protéger la faune et la flore, et prévenir les risques au bord de l'eau.", "items": [["Panneau de l'étang", "Nom du plan d'eau, présentation du site et règles à respecter.", "Alu composite ou bois", ""], ["Baignade interdite & prudence", "Pictogrammes au bord de l'eau et surveillance des enfants.", "Picto réglementaire", "secu"], ["Faune & flore", "Panneaux illustrés sur les oiseaux, les poissons et les plantes du site.", "Alu composite · illustré", ""], ["Réglementation pêche", "Horaires, permis et pratique du « no-kill ».", "Plaque alu", ""], ["Balisage des sentiers", "Lames directionnelles et distances pour les promenades.", "Bois ou aluminium", ""], ["Ne pas nourrir les animaux", "Rappel illustré pour préserver les canards et la qualité de l'eau.", "Picto + texte", "eco"]]}];
+const TYPES=[["totem", "lettres", "bimat", "vitrine", "panneau", "pavillon", "plaque", "route"], ["lettres", "plaque", "adhesif", "picto", "picto", "plaque", "plan", "vitrine", "cles", "boite", "tapis", "porte"], ["panneau", "panneau", "picto", "chevalet", "route"], ["fleche", "plan", "plan", "panneau"], ["lettres", "ardoise", "menu", "adhesif", "adhesif", "pavillon", "porte"], ["panneau", "plaque", "panneau", "panneau", "panneau", "picto", "bache"], ["panneau", "picto", "passetete"], ["compteur", "panneau", "fleche"], ["picto", "picto", "lettres", "adhesif", "chevalet", "panneau", "picto"], ["lettres", "panneau", "adhesif", "adhesif"], ["vitrine", "vitrine", "pochettes", "picto", "panneau", "bache"], ["borne", "plaque", "chevalet", "picto", "picto", "porte", "bache"], ["panneau", "adhesif", "panneau", "panneau"], ["panneau", "plan", "panneau", "picto", "plaque", "picto", "panneau"], ["lettres", "fleche", "plaque", "accroche", "livret", "panneau", "ardoise", "plan", "cadre", "tapis"], ["panneau", "picto", "ardoise", "bimat", "picto"], ["lettres", "carte", "flyer", "carte", "vecteur", "porte", "adhesif", "bache", "cadre", "tapis", "outil", "pavillon", "chevalet"], ["panneau", "picto", "panneau", "plaque", "fleche", "picto"]];
+function sup(t,c){
+  const W='#fdfcfa',G='#766f63';
+  const s={
+   totem:`<rect x="15" y="5" width="18" height="34" rx="2" fill="${c}"/><rect x="18" y="10" width="12" height="9" rx="1" fill="${W}"/><rect x="18" y="23" width="12" height="2" fill="${W}" opacity=".7"/><rect x="18" y="27" width="8" height="2" fill="${W}" opacity=".7"/><rect x="12" y="39" width="24" height="4" rx="1" fill="${G}"/>`,
+   panneau:`<rect x="13" y="22" width="2.4" height="21" fill="${G}"/><rect x="32.6" y="22" width="2.4" height="21" fill="${G}"/><rect x="8" y="8" width="32" height="20" rx="2" fill="${c}"/><rect x="11" y="11" width="18" height="3" fill="${W}"/><rect x="11" y="17" width="26" height="2" fill="${W}" opacity=".7"/><rect x="11" y="21" width="20" height="2" fill="${W}" opacity=".7"/>`,
+   bimat:`<rect x="7" y="6" width="4" height="37" rx="1" fill="#a07650"/><rect x="37" y="6" width="4" height="37" rx="1" fill="#a07650"/><rect x="11" y="10" width="26" height="16" fill="${c}"/><rect x="14" y="15" width="20" height="3" fill="${W}"/><rect x="17" y="20" width="14" height="2" fill="${W}" opacity=".7"/>`,
+   lettres:`<text x="24" y="31" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-weight="700" font-size="19" fill="${c}">Abc</text><rect x="6" y="35" width="36" height="2" fill="${G}" opacity=".5"/>`,
+   vitrine:`<rect x="7" y="7" width="34" height="27" rx="2" fill="${c}"/><rect x="10" y="10" width="28" height="21" rx="1" fill="#e3eef0"/><rect x="12" y="12" width="10" height="13" fill="${W}"/><rect x="24" y="12" width="12" height="8" fill="${W}"/><path d="M27 23l6-6" stroke="#fff" stroke-width="1.5" opacity=".9"/><rect x="22" y="34" width="4" height="9" fill="${G}"/>`,
+   picto:`<rect x="9" y="9" width="30" height="30" rx="6" fill="${c}"/><circle cx="24" cy="16" r="3" fill="${W}"/><path d="M24 20v9M18 23h12M24 29l-4 6M24 29l4 6" stroke="${W}" stroke-width="2.6" stroke-linecap="round"/>`,
+   fleche:`<rect x="22.8" y="5" width="2.4" height="38" fill="${G}"/><path d="M25 9h13l4 4-4 4H25z" fill="${c}"/><path d="M23 19H10l-4 4 4 4h13z" fill="${c}" opacity=".8"/><path d="M25 29h11l4 4-4 4H25z" fill="${c}" opacity=".6"/>`,
+   borne:`<rect x="17" y="12" width="14" height="29" rx="2" fill="#a07650"/><rect x="17" y="12" width="14" height="4" fill="#8d6640"/><rect x="19" y="19" width="10" height="10" rx="2" fill="${c}"/><text x="24" y="27" text-anchor="middle" font-family="Karla,sans-serif" font-weight="700" font-size="8" fill="#fff">42</text>`,
+   adhesif:`<rect x="8" y="7" width="32" height="34" rx="2" fill="#e3eef0" stroke="${G}" stroke-width="1.5"/><path d="M14 15h20v14l-6 6H14z" fill="${c}"/><path d="M34 29l-6 6v-6z" fill="${W}"/><rect x="17" y="19" width="12" height="2.4" fill="${W}"/>`,
+   bache:`<rect x="6" y="11" width="36" height="24" rx="1" fill="${c}"/><circle cx="9" cy="14" r="1.5" fill="${W}"/><circle cx="39" cy="14" r="1.5" fill="${W}"/><circle cx="9" cy="32" r="1.5" fill="${W}"/><circle cx="39" cy="32" r="1.5" fill="${W}"/><rect x="13" y="19" width="22" height="4" fill="${W}"/><rect x="16" y="26" width="16" height="2.4" fill="${W}" opacity=".7"/>`,
+   pavillon:`<rect x="13" y="5" width="2" height="38" fill="${G}"/><path d="M15 6c12 1 19 6 18 16-1 6-6 12-18 15z" fill="${c}"/><path d="M19 14c5 1 8 3 8 7" stroke="${W}" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="9" y="41" width="10" height="3" rx="1" fill="${G}"/>`,
+   ardoise:`<rect x="8" y="7" width="32" height="34" rx="2" fill="#a07650"/><rect x="11" y="10" width="26" height="28" fill="#33373a"/><path d="M14 16h14M14 21h18M14 26h10M14 31h15" stroke="#fff" stroke-width="1.6" opacity=".8" stroke-linecap="round"/><circle cx="32" cy="16" r="2" fill="${c}"/>`,
+   plaque:`<rect x="8" y="13" width="32" height="22" rx="3" fill="${c}"/><circle cx="11.5" cy="16.5" r="1.1" fill="${W}"/><circle cx="36.5" cy="16.5" r="1.1" fill="${W}"/><circle cx="11.5" cy="31.5" r="1.1" fill="${W}"/><circle cx="36.5" cy="31.5" r="1.1" fill="${W}"/><rect x="15" y="20" width="18" height="3" fill="${W}"/><rect x="18" y="26" width="12" height="2" fill="${W}" opacity=".7"/>`,
+   plan:`<path d="M6 11l11-4 14 4 11-4v30l-11 4-14-4-11 4z" fill="#e8f0d8" stroke="${G}" stroke-width="1.2"/><path d="M17 7v30M31 11v30" stroke="${G}" stroke-width="1" opacity=".5"/><path d="M9 28c6-2 10 3 16-2s9-6 14-4" stroke="#e3cf9f" stroke-width="3" fill="none"/><circle cx="24" cy="19" r="4" fill="${c}"/><circle cx="24" cy="19" r="1.5" fill="#fff"/>`,
+   chevalet:`<path d="M16 8h16l7 34h-4L28 12h-8l-7 30H9z" fill="${G}"/><path d="M17.5 12h13l5.6 26H11.9z" fill="${c}"/><rect x="18" y="19" width="12" height="3" fill="${W}"/><rect x="17" y="25" width="14" height="2" fill="${W}" opacity=".7"/>`,
+   compteur:`<rect x="6" y="9" width="36" height="28" rx="2" fill="${c}"/><rect x="9" y="14" width="30" height="5" rx="2" fill="${W}"/><rect x="9" y="25" width="30" height="5" rx="2" fill="${W}"/><rect x="20" y="13" width="4" height="7" rx="1" fill="${G}"/><rect x="29" y="24" width="4" height="7" rx="1" fill="${G}"/><rect x="22" y="37" width="4" height="6" fill="${G}"/>`,
+   boite:`<rect x="8" y="8" width="32" height="32" rx="2" fill="${c}"/>${[0,1,2].map(r=>[0,1].map(k=>`<rect x="${11+k*14.5}" y="${11+r*9.6}" width="12" height="7.6" rx="1" fill="${W}"/><rect x="${13+k*14.5}" y="${13.5+r*9.6}" width="5" height="1.4" fill="${G}"/>`).join('')).join('')}`,
+   route:`<rect x="22.8" y="28" width="2.4" height="15" fill="${G}"/><circle cx="24" cy="18" r="13" fill="#fff" stroke="#bf5545" stroke-width="4"/><text x="24" y="23.5" text-anchor="middle" font-family="Karla,sans-serif" font-weight="700" font-size="14" fill="#2b2924">10</text>`,
+   passetete:`<rect x="9" y="5" width="30" height="35" rx="3" fill="${c}"/><circle cx="24" cy="16" r="6" fill="#faf7f2"/><path d="M14 40c0-8 4-14 10-14s10 6 10 14" fill="${W}" opacity=".5"/><rect x="13" y="40" width="3" height="4" fill="${G}"/><rect x="32" y="40" width="3" height="4" fill="${G}"/>`,
+   livret:`<rect x="9" y="8" width="30" height="32" rx="2" fill="${c}"/><rect x="9" y="8" width="5" height="32" fill="${G}" opacity=".35"/><rect x="18" y="15" width="16" height="3" fill="${W}"/><rect x="18" y="21" width="12" height="2" fill="${W}" opacity=".7"/><circle cx="26" cy="31" r="4" fill="${W}" opacity=".85"/>`,
+   tapis:`<path d="M5 16h38l-4 18H9z" fill="${c}"/><path d="M9.5 20h29l-2.6 10H12z" fill="none" stroke="${W}" stroke-width="1.4"/><text x="24" y="28" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="7.5" fill="${W}">Bienvenue</text>`,
+   cadre:`<rect x="8" y="8" width="32" height="32" rx="1" fill="#a07650"/><rect x="12" y="12" width="24" height="24" fill="#e3eef0"/><path d="M12 32l7-8 5 5 4-4 8 7v4H12z" fill="${c}"/><circle cx="30" cy="18" r="2.5" fill="#e2bf55"/>`,
+   cles:`<path d="M24 5l14 14-14 24L10 19z" fill="${c}"/><circle cx="24" cy="13" r="2.4" fill="${W}"/><text x="24" y="28" text-anchor="middle" font-family="Karla,sans-serif" font-weight="700" font-size="9" fill="${W}">12</text><path d="M24 10.6V5" stroke="${G}" stroke-width="1.5"/>`,
+   outil:`<rect x="8" y="30" width="32" height="5" rx="1.5" fill="${G}"/><rect x="12" y="7" width="4" height="23" rx="1" fill="${c}"/><rect x="32" y="7" width="4" height="23" rx="1" fill="${c}"/><rect x="10" y="14" width="8" height="3" rx="1" fill="${W}" stroke="${G}" stroke-width=".8"/><rect x="30" y="14" width="8" height="3" rx="1" fill="${W}" stroke="${G}" stroke-width=".8"/><circle cx="24" cy="40" r="2" fill="${G}"/>`,
+   carte:`<rect x="5" y="13" width="26" height="17" rx="2" fill="${W}" stroke="${G}" stroke-width="1" transform="rotate(-8 18 21)"/><rect x="14" y="19" width="29" height="18" rx="2" fill="${c}"/><rect x="18" y="24" width="12" height="2.6" fill="${W}"/><rect x="18" y="29" width="16" height="1.8" fill="${W}" opacity=".7"/><circle cx="37.5" cy="25" r="2.5" fill="${W}"/>`,
+   flyer:`<path d="M10 7h20l8 8v26H10z" fill="#fff" stroke="${G}" stroke-width="1"/><path d="M30 7v8h8" fill="${W}" stroke="${G}" stroke-width="1"/><rect x="14" y="13" width="13" height="10" fill="${c}"/><path d="M14 28h20M14 32h16M14 36h18" stroke="${G}" stroke-width="1.4"/>`,
+   porte:`<rect x="12" y="5" width="22" height="38" rx="1" fill="${c}"/><rect x="15" y="9" width="16" height="13" rx="1" fill="${W}" opacity=".35"/><rect x="15" y="25" width="16" height="14" rx="1" fill="${W}" opacity=".35"/><circle cx="29.5" cy="24" r="1.4" fill="${W}"/><path d="M35 33l7-7 2.2 2.2-7 7z" fill="${G}"/><path d="M35 33l-1 3.2 3.2-1z" fill="${G}"/>`,
+   vecteur:`<path d="M8 36C14 14 34 34 40 12" stroke="${c}" stroke-width="3" fill="none"/><path d="M24 24L14 13M24 24l10 11" stroke="${G}" stroke-width="1" stroke-dasharray="2 2"/><rect x="5" y="33" width="6" height="6" fill="${W}" stroke="${G}" stroke-width="1.5"/><rect x="37" y="9" width="6" height="6" fill="${W}" stroke="${G}" stroke-width="1.5"/><circle cx="24" cy="24" r="3" fill="${W}" stroke="${G}" stroke-width="1.5"/>`,
+   pochettes:`<rect x="6" y="6" width="36" height="31" rx="2" fill="${c}"/><rect x="9" y="9" width="30" height="25" fill="#e3eef0"/>${[0,1].map(r=>[0,1,2].map(k=>`<rect x="${11+k*9.3}" y="${11+r*11.5}" width="7.4" height="9.5" fill="${W}" stroke="${G}" stroke-width=".6"/><rect x="${12+k*9.3}" y="${13+r*11.5}" width="5" height="1.2" fill="${G}" opacity=".6"/>`).join('')).join('')}<rect x="22" y="37" width="4" height="6" fill="${G}"/>`,
+   accroche:`<path d="M15 6h18v35H15z" fill="${c}"/><circle cx="24" cy="13.5" r="4.2" fill="#f6f4ef"/><rect x="18.5" y="22" width="11" height="2.6" fill="${W}"/><rect x="18.5" y="27" width="11" height="2" fill="${W}" opacity=".7"/><rect x="18.5" y="31" width="8" height="2" fill="${W}" opacity=".7"/>`,
+   menu:`<path d="M10 8h14v32H10z" fill="#fff" stroke="${G}" stroke-width="1"/><path d="M24 8l14 3v32l-14-3z" fill="${W}" stroke="${G}" stroke-width="1"/><rect x="13" y="12" width="8" height="3" fill="${c}"/><path d="M13 19h8M13 23h6M13 27h8M13 31h5" stroke="${G}" stroke-width="1.3"/><path d="M27 16l8 1.7M27 21l8 1.7M27 26l6 1.3" stroke="${G}" stroke-width="1.3"/>`
+  };
+  return `<svg viewBox="0 0 48 48">${s[t]||s.panneau}</svg>`;
+}
+
+const ZONES=[
+ {n:"Entrée du camping",c:'terrain',p:[0,51],t:6,lp:'u',f:1},
+ {n:"Accueil & réception",c:'accueil',p:[-16,36],t:8},
+ {n:"Parking & bornes",c:'terrain',p:[-42,40],t:3},
+ {n:"Fléchage & plan général",c:'terrain',p:[4,6],t:7,lp:'u'},
+ {n:"Snack, bar & épicerie",c:'resto',p:[12,-10.5],t:7,lp:'t'},
+ {n:"Espace aquatique",c:'aqua',p:[29,13],t:3,lp:'r'},
+ {n:"Aire de jeux",c:'loisirs',p:[-17,13],t:5,lp:'al',f:1},
+ {n:"Terrain de pétanque",c:'loisirs',p:[-36,21],t:2,lp:'l',f:1},
+ {n:"Bloc sanitaire",c:'sanit',p:[-14,-10],t:5},
+ {n:"Laverie",c:'sanit',p:[-17.5,-28.5],t:6,lp:'ar',f:1},
+ {n:"Salle d'animation",c:'loisirs',p:[48,-8],t:9,lp:'r'},
+ {n:"Emplacements & locatifs",c:'terrain',p:[-20,-47],t:4,lp:'u'},
+ {n:"Tri sélectif & compostage",c:'eco',p:[-50,-10],t:4},
+ {n:"Sécurité & évacuation",c:'secu',p:[11,39],t:4},
+ {n:"Gîte & résidence hôtelière",c:'hotel',p:[48,-46],t:9},
+ {n:"Mini-ferme",c:'sanit',p:[-52,-47],t:5},
+ {n:"Boutique & atelier déco",c:'crea',p:[34,36],t:7,lp:'r',f:1},
+ {n:"Espaces naturels & étang",c:'nature',p:[-57,13],t:3,lp:'t',f:1}
+];
+const LEVELS=["Palier 0 · entrée, accueil, sécurité, boutique, parking","Palier 1 · piscine, snack, jeux, étang, pétanque, services","Palier 2 · chalets, laverie","Palier 3 · tentes, gîte, mini-ferme"];
+const FR={vb:null,off:[]};
+const S={phi:0,th:.58,bands:['#a3c47c','#accb86','#b6d190','#c0d79b'],riser:'#c2aa84',cliff:'#a48563',stroke:'#4f4232',sw:.12,wall:'#f7efe1',roof:'#c2694c',flat:'#93b56d',path:['#c9ad80','#ead7b0'],tree:['#6d9a4e','#7aa656','#86b061','#5f8c48'],trunk:'#7a5a3c',water:'#7fc6d2',sand:'#ecd9a8',plot:'#b6d58f',lot:'#d9d2c3'};
+
+/* ---------- Terrain : île + paliers ---------- */
+const rnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const IA=76,IB=62,STEP=5.5;
+const wob=t=>1+.035*Math.sin(3*t+.6)+.025*Math.cos(5*t+1.3)+.015*Math.sin(9*t);
+const edgePt=t=>{const c=Math.cos(t),s=Math.sin(t),w=wob(t);return[IA*Math.sign(c)*Math.sqrt(Math.abs(c))*w,IB*Math.sign(s)*Math.sqrt(Math.abs(s))*w];};
+const inIsland=(x,z,f)=>Math.pow(Math.pow(Math.abs(x)/IA,4)+Math.pow(Math.abs(z)/IB,4),.25)<f*wob(Math.atan2(z/IB,x/IA));
+const OUT=[];for(let i=0;i<140;i++)OUT.push(edgePt(-i/140*Math.PI*2));
+const CUTS=[30,-18,-34.5];
+const lvl=z=>z>CUTS[0]?0:z>CUTS[1]?1:z>CUTS[2]?2:3;
+const Hz=z=>lvl(z)*STEP;
+function clipHalf(poly,keep,cut){const o=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ka=keep(a),kb=keep(b);if(ka)o.push(a);if(ka!==kb){const t=(cut-a[1])/(b[1]-a[1]);o.push([a[0]+(b[0]-a[0])*t,cut]);}}return o;}
+const BANDS=[[CUTS[0],99],[CUTS[1],CUTS[0]],[CUTS[2],CUTS[1]],[-99,CUTS[2]]].map(([lo,hi],i)=>{let p=clipHalf(OUT,q=>q[1]>=lo,lo);p=clipHalf(p,q=>q[1]<=hi,hi);return{i,lo,hi,p};});
+
+/* ---------- Géométrie 3D ---------- */
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const nrm=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l];};
+const LIGHT=nrm([-.45,1,.55]);
+const hex=c=>{const n=parseInt(c.slice(1),16);return[n>>16&255,n>>8&255,n&255];};
+const shade=(c,f)=>'rgb('+hex(c).map(v=>Math.round(Math.min(255,v*f))).join(',')+')';
+const centroid=ps=>{const s=[0,0,0];ps.forEach(p=>{s[0]+=p[0];s[1]+=p[1];s[2]+=p[2];});return s.map(v=>v/ps.length);};
+function F(pts,col,ctr,o){let n=nrm(cross(sub(pts[1],pts[0]),sub(pts[2],pts[0])));if(ctr&&dot(n,sub(centroid(pts),ctr))<0)n=n.map(v=>-v);return Object.assign({pts,col,n},o||{});}
+function box(x,y0,z,w,h,d,col,o){const X=[x-w/2,x+w/2],Y=[y0,y0+h],Z=[z-d/2,z+d/2],c=[x,y0+h/2,z],P=(i,j,k)=>[X[i],Y[j],Z[k]];
+  return[F([P(0,1,0),P(1,1,0),P(1,1,1),P(0,1,1)],o&&o.top||col,c),F([P(0,0,1),P(1,0,1),P(1,1,1),P(0,1,1)],col,c),F([P(0,0,0),P(1,0,0),P(1,1,0),P(0,1,0)],col,c),
+   F([P(0,0,0),P(0,0,1),P(0,1,1),P(0,1,0)],col,c),F([P(1,0,0),P(1,0,1),P(1,1,1),P(1,1,0)],col,c)];}
+function gable(x,y0,z,w,d,rh,col){const a=x-w/2,b=x+w/2,f=z+d/2,k=z-d/2,c=[x,y0+rh/3,z];
+  return[F([[a,y0,f],[b,y0,f],[b,y0+rh,z],[a,y0+rh,z]],col,c),F([[a,y0,k],[b,y0,k],[b,y0+rh,z],[a,y0+rh,z]],col,c),F([[a,y0,k],[a,y0,f],[a,y0+rh,z]],col,c),F([[b,y0,k],[b,y0,f],[b,y0+rh,z]],col,c)];}
+const flatPoly=(pts2,y,col)=>F(pts2.map(p=>[p[0],y,p[1]]),col,null,{flatN:1});
+const ellipse=(x,z,rx,rz,n)=>Array.from({length:n||28},(_,i)=>{const t=-i/(n||28)*Math.PI*2;return[x+Math.cos(t)*rx,z+Math.sin(t)*rz];});
+const rect=(x,z,w,d)=>[[x-w/2,z-d/2],[x-w/2,z+d/2],[x+w/2,z+d/2],[x+w/2,z-d/2]];
+function hull(fp,h){const dx=-LIGHT[0]/LIGHT[1]*h*.8,dz=-LIGHT[2]/LIGHT[1]*h*.8,P=fp.concat(fp.map(p=>[p[0]+dx,p[1]+dz])).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+  for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);}
+  for(const p of P.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p);}
+  return lo.slice(0,-1).concat(up.slice(0,-1));}
+
+/* ---------- Allées ---------- */
+const PATHS=[
+ {w:4.6,n:"Grande Allée",p:[[0,64],[0,56],[0,47],[.5,38],[1.5,24],[.5,2],[-1,-12],[0,-22],[.5,-38],[0,-54]]},
+ {w:3.4,n:"Promenade de l’Accueil",p:[[-31,45.5],[-16,46.5],[0,47],[16,46.5],[40,45.5]]},
+ {w:4,n:"Allée des Tilleuls",p:[[-64,1],[-46,0],[-34,1.5],[-18,2.5],[0,1.5],[18,.5],[33,1.5],[48,2.5],[64,1]]},
+ {w:3.6,n:"Allée des Chênes",p:[[-62,-21.5],[-46,-22.5],[-30,-21.5],[-14,-22.5],[0,-22],[14,-21.5],[30,-22.5],[46,-21.5],[62,-23]]},
+ {w:3.2,n:"Allée des Pins",p:[[-62,-38.5],[-40,-38.5],[-20,-37.5],[0,-38],[20,-38.5],[40,-37.5],[56,-39]]},
+ {w:3,n:"Allée de l’Étang",p:[[-34,1.5],[-35.5,-10],[-33.5,-22],[-34.5,-38]]},
+ {w:3,n:"Allée du Soleil",p:[[33,1.5],[34.5,-10],[32.5,-22],[33.5,-38]]},
+ {w:2.4,p:[[-34,1.5],[-35,10],[-36,17.6]]},
+ {w:2.2,p:[[46,-37.5],[46.5,-41]]},
+ {w:2.2,p:[[-52,-38.5],[-52,-42.6]]},
+ {w:2.2,p:[[28,1],[28,4.6]]}];
+function smooth(pts){const o=[];for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2,n=Math.max(2,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/.6));
+  for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)));}}o.push(pts[pts.length-1]);return o;}
+PATHS.forEach(p=>p.s=smooth(p.p));
+
+/* ---------- Petits personnages, vélos, canards… ---------- */
+const SPR=[];
+[[0,43,'#5f86a0'],[-6,46.8,'#c4684a'],[9,46.9,'#e2bf55'],[-1,20,'#7b7199'],[1.5,-5,'#bf5545'],[20,.8,'#4b9aa2'],[-26,2.4,'#869176'],[-35,-15,'#c4953a'],[33.8,-29,'#a0605f'],[10,-21.6,'#5f86a0'],[-18,-37.6,'#b37c55'],[24,21.4,'#bf5545'],[31,22,'#5f86a0'],[-15.5,9.5,'#e2bf55'],[-19.5,15.2,'#c4684a'],[-37.5,24.9,'#7b7199'],[-35,25.1,'#869176'],[48,-2,'#c4953a'],[-50,-41.4,'#a0605f'],[-13,41.8,'#4b9aa2'],[18,42.2,'#7b7199'],[34.6,40.3,'#bf5545'],[-56,4.3,'#5f86a0']].forEach(([x,z,c])=>SPR.push({k:'p',x,z,c}));
+[[-40,-27],[13,-26.6],[46,-27],[-30.6,43.6],[24.6,41.8],[-8,-45]].forEach(([x,z])=>SPR.push({k:'bike',x,z}));
+[[-60,12],[-55,15.5],[-58.5,16.8],[-53.5,11]].forEach(([x,z])=>SPR.push({k:'duck',x,z}));
+SPR.push({k:'ball',x:-14.5,z:11});
+[[-37,20.6],[-36.2,21.3],[-35.4,20.7],[-34.2,21.2]].forEach(([x,z])=>SPR.push({k:'boule',x,z}));
+[[-49,-45],[-48.3,-46.3],[-50.2,-44.3],[-47.6,-44.6]].forEach(([x,z],i)=>SPR.push({k:'hen',x,z,c:i%2?'#b5784f':'#fbf8f2'}));
+
+/* ---------- Scène ---------- */
+function scene(){
+ const objs=[],flats=[],shadows=[],L=z=>Hz(z);
+ const add=(c,fs,txt)=>objs.push({c,fs,txt});
+ const flat=(pts,col,z,dy)=>flats.push(flatPoly(pts,L(z)+(dy||.04),col));
+ const house=(x,z,w,d,h,o)=>{o=o||{};const y=L(z),wall=o.wall||S.wall,roof=o.roof||S.roof,fs=[];
+  fs.push(...box(x,y,z,w,h,d,wall,{top:o.flat?S.flat:wall}));
+  const nw=Math.max(1,Math.floor(w/3)),fz=z+d/2+.02,sh=o.shut||['#869176','#b37c55','#5f86a0'][Math.abs(Math.round(x))%3];
+  for(let i=0;i<nw;i++){const xx=x-w/2+(i+.5)*w/nw;if(Math.abs(xx-x)<1.3&&!o.nodoor)continue;const yy=y+h*.42;
+    fs.push(F([[xx-.6,yy,fz],[xx+.6,yy,fz],[xx+.6,yy+1,fz],[xx-.6,yy+1,fz]],'#8fa9b4',null,{nf:[0,0,1]}),
+      F([[xx-1.05,yy-.05,fz+.01],[xx-.7,yy-.05,fz+.01],[xx-.7,yy+1.05,fz+.01],[xx-1.05,yy+1.05,fz+.01]],sh,null,{nf:[0,0,1]}),F([[xx+.7,yy-.05,fz+.01],[xx+1.05,yy-.05,fz+.01],[xx+1.05,yy+1.05,fz+.01],[xx+.7,yy+1.05,fz+.01]],sh,null,{nf:[0,0,1]}),
+      ...box(xx,yy-.45,fz+.2,1.3,.35,.4,['#e9a8b8','#f3d36b','#e8935f'][i%3]));}
+  [1,-1].forEach(sd=>{const fx=x+sd*(w/2+.02),nd=Math.max(1,Math.floor(d/3));for(let k=0;k<nd;k++){const zz=z-d/2+(k+.5)*d/nd;fs.push(F([[fx,y+h*.42,zz-.55],[fx,y+h*.42,zz+.55],[fx,y+h*.42+1,zz+.55],[fx,y+h*.42+1,zz-.55]],'#8fa9b4',null,{nf:[sd,0,0]}));}});
+  if(!o.nodoor)fs.push(F([[x-.7,y,fz],[x+.7,y,fz],[x+.7,y+2.2,fz],[x-.7,y+2.2,fz]],o.door||'#8a5e3e',null,{nf:[0,0,1]}));
+  let txt=null;
+  if(o.sign){const sw=Math.min(w*.62,o.sign.length*.82+1.4),sy=y+h-1;fs.push(F([[x-sw/2,sy,fz+.03],[x+sw/2,sy,fz+.03],[x+sw/2,sy+.85,fz+.03],[x-sw/2,sy+.85,fz+.03]],o.signC||'#5e574d',null,{nf:[0,0,1]}));txt={p:[x,sy+.42,fz+.05],t:o.sign,fs:Math.min(.95,sw/(o.sign.length*.68))};}
+  if(!o.nodoor&&!o.flat&&w>5)fs.push(...box(x-1,y,fz+.7,.15,2.4,.15,'#8a6847'),...box(x+1,y,fz+.7,.15,2.4,.15,'#8a6847'),...box(x,y+2.4,fz+.45,2.6,.18,1.1,roof));
+  if(!o.flat){const rh=o.rh||d*.42;fs.push(...gable(x,y+h,z,w+1,d+1.2,rh,roof));if(w>=7)fs.push(...box(x+w*.28,y+h+rh*.25,z-d*.18,.8,rh*.95,.8,'#cdbfa9'));}
+  else for(let i=0;i<Math.round(w/2);i++)fs.push(...box(x-w/2+1+i*2,y+h,z-d/4+((i%2)*d/2),.9,.45,.9,'#7fa65a'));
+  shadows.push({pts:hull(rect(x,z,w,d),h+(o.flat?0:d*.35)),y});
+  objs.push({c:[x,y+h/2,z],fs,txt});};
+ const post=(x,z,col,dir)=>{const y=L(z);return[...box(x,y,z,.3,4.4,.3,'#8a6847'),...col.map((c,i)=>box(x+(i%2?-1.1:1.1)*(dir||1),y+3.7-i*.62,z,2.2,.48,.12,c)).flat()];};
+
+ /* Palier 0 : entrée, accueil, snack, boutique, parking */
+ add([0,2,52.5],[...box(-6.5,0,52.6,7,1.1,.9,'#d9cfbd'),...box(6.5,0,52.6,7,1.1,.9,'#d9cfbd'),...box(-3.2,0,51.6,.7,4.6,.7,'#a07650'),...box(3.2,0,51.6,.7,4.6,.7,'#a07650'),...box(0,4.3,51.6,7.4,1.2,.5,CAT.terrain),...box(0,4.55,51.9,5.4,.6,.1,'#fdfcfa')]);
+ add([-11.5,3,50],[...box(-11.5,0,50,2.6,.6,1.3,'#d6ccbb'),...box(-11.5,.6,50,1.8,6.4,.8,'#a07650'),...box(-11.5,1.6,50.05,1.5,4.2,.85,CAT.terrain),...box(-11.5,4.4,50.1,1.2,1,.87,'#fdfcfa')],{p:[-11.5,7.4,50.6],t:'CAMPING',fs:.5,v:1});
+ add([10.5,2,50],[...box(8.2,0,50,.4,4.6,.4,'#a07650'),...box(12.8,0,50,.4,4.6,.4,'#a07650'),...box(10.5,2.2,50.05,4.2,1.8,.14,CAT.terrain)],{p:[10.5,3.1,50.2],t:'BIENVENUE',fs:.72});
+ [CAT.terrain,CAT.accueil,CAT.loisirs].forEach((c,i)=>add([15+i*1.8,3,51],[...box(15+i*1.8,0,51,.12,5.4,.12,'#7a7266'),...box(15+i*1.8,3.2,51.55,.08,2.6,1,c)]));
+ house(-16,36,12,8,4,{sign:'ACCUEIL',signC:CAT.accueil});
+ flat(rect(-16,41.4,12.4,2.6),'#d8bf98',41);
+ add([-9.2,1.5,43],[...box(-9.2,0,43.4,.4,1.5,.4,'#8a6847'),...box(-9.2,1.3,43.4,1.7,1.1,.15,CAT.accueil)]);
+ house(34,36,8,6,3.2,{sign:'BOUTIQUE',signC:CAT.crea,roof:'#8a6847'});
+ add([30.4,1,40],[...box(30.4,0,40,1,1.2,.5,CAT.crea)]);
+ flat(rect(-42,40,23,13),S.lot,40);
+ for(let i=0;i<7;i++)flats.push(flatPoly(rect(-51.6+i*3.2,43.4,.14,4.2),L(40)+.06,'#f7f3ea'));
+ [[-50,'#6f8fa3'],[-46.8,'#e6dccb'],[-40.4,'#b9785a'],[-37.2,'#55524c']].forEach(([x,c])=>add([x,1,43.4],[...box(x,.2,43.4,1.9,.8,3.8,c),...box(x,1,43.2,1.6,.7,2,'#dfe8ec')]));
+ add([-46,1,35.6],[...box(-46,.3,35.6,6.6,2.6,2.3,'#f4f2ee'),...box(-46,1.3,35.6,6.62,.35,2.32,'#869176')]);
+ [-35,-33.4].forEach(x=>add([x,1,35],[...box(x,0,35,.7,1.5,.5,CAT.eco),...box(x,1,35.26,.5,.38,.02,'#e3efd6')]));
+ shadows.push({pts:hull(rect(-46,35.6,6.6,2.3),2.6),y:0});
+
+ /* Palier 1 */
+ add([4,4,6],post(4,6,[CAT.accueil,CAT.aqua,CAT.sanit,CAT.loisirs,CAT.resto]));
+ add([-5,3,6.2],[...box(-7,L(6),6.2,.3,4,.3,'#8a6847'),...box(-3,L(6),6.2,.3,4,.3,'#8a6847'),...box(-5,L(6)+1.1,6.25,4.4,2.6,.2,'#8a6847'),...box(-5,L(6)+1.3,6.37,4,2.2,.06,'#e9f0dc'),...box(-5,L(6)+3.8,6.2,4.8,.18,.9,'#869176')],{p:[-5,L(6)+3.2,6.45],t:'PLAN DU CAMPING',fs:.42});
+ [[-34,1.5,-1],[33,1.5,1],[0,-22,1],[0,-38,-1]].forEach(([x,z,d])=>add([x+3*d,3,z+3],post(x+3*d,z+3,[CAT.terrain,CAT.hotel],d)));
+ flat(rect(32,14,27,19),S.sand,14);
+ flat(rect(29,13,17.2,10.2),'#f4efe4',13,.06);flats.push(flatPoly(rect(29,13,16,9),L(13)+.09,S.water));
+ for(let i=1;i<4;i++)flats.push(flatPoly(rect(29,8.5+i*2.25,15.6,.08),L(13)+.1,'#e9fbfd'));
+ flats.push(flatPoly(ellipse(41.5,9.4,2.6,2.6),L(9)+.09,S.water));
+ house(41.5,20.4,6,4.4,2.8,{roof:'#4b9aa2',sign:'PISCINE',signC:CAT.aqua});
+ {const y=L(18);add([21,2,19],[...box(21,y,19.2,1.8,3.8,1.8,CAT.loisirs),...box(21,y+3.8,19.2,2,.25,2,'#a07650'),F([[20.5,y+3.7,18.2],[21.5,y+3.7,18.2],[21.5,y+.5,14.4],[20.5,y+.5,14.4]],CAT.aqua,null,{flatN:1})]);}
+ for(let i=0;i<5;i++)add([23+i*2.4,.3,21.6],box(23+i*2.4,L(21),21.6,.8,.4,1.7,'#f4efe4'));
+ [[25,22],[32,22],[37,21.8]].forEach(([x,z],k)=>add([x,2,z],[...box(x,L(z),z,.1,2.3,.1,'#e8e1d3'),...gable(x,L(z)+2.2,z,2.6,2.6,.6,k===1?'#869176':'#f1e8d4')]));
+ add([19,1.4,5.6],[...box(18,L(5),5.4,.25,2.2,.25,'#7a5a3c'),...box(20,L(5),5.4,.25,2.2,.25,'#7a5a3c'),...box(19,L(5)+1.1,5.5,2.4,1.1,.15,CAT.aqua)]);
+ flats.push(flatPoly(ellipse(-57,13,10.4,9.2,36),L(13)+.03,'#e3d7bb'));flats.push(flatPoly(ellipse(-57,13,9.2,8,36),L(13)+.06,S.water));
+ [[-60,9],[-54,17],[-62,15.5]].forEach(([x,z])=>flats.push(flatPoly(ellipse(x,z,.7,.5,8),L(13)+.08,'#7fa65a')));
+ add([-47,.4,10],box(-47.5,L(10)+.2,10,5,.2,1.8,'#b08a62'));
+ flats.push(flatPoly(ellipse(-17,13,7.2,5.3),L(12)+.05,S.sand));
+ add([-12.5,2,15],[...box(-12.5,L(15),15,2.1,1.6,2.1,'#a07650'),...gable(-12.5,L(15)+1.6,15,2.4,2.4,1.4,CAT.accueil),F([[-13,L(15)+1.5,13.9],[-12,L(15)+1.5,13.9],[-12,L(15)+.1,11.2],[-13,L(15)+.1,11.2]],CAT.loisirs,null,{flatN:1})]);
+ add([-21,2,13],[...box(-23.4,L(13),13,.25,3.2,.25,'#8a6847'),...box(-18.6,L(13),13,.25,3.2,.25,'#8a6847'),...box(-21,L(13)+3.1,13,5,.25,.25,'#8a6847'),...box(-22.1,L(13)+.9,13,.8,.12,.4,CAT.terrain),...box(-19.9,L(13)+.9,13,.8,.12,.4,CAT.loisirs)]);
+ [[-16,9.6,CAT.eco],[-18.8,16.4,CAT.accueil]].forEach(([x,z,c])=>add([x,.6,z],[...box(x,L(z),z,.12,.5,.12,'#555'),...box(x,L(z)+.5,z,.6,.7,1.1,c)]));
+ add([-23.6,1.4,9.4],[...box(-23.6,L(9),9.4,.25,2.4,.25,'#7a5a3c'),...box(-23.6,L(9)+1.2,9.45,1.8,1.1,.14,CAT.loisirs)]);
+ flat(rect(-36,21,13,5.4),S.sand,21);
+ add([-36,.2,21],[...box(-36,L(21),18.2,13.4,.35,.25,'#a07650'),...box(-36,L(21),23.8,13.4,.35,.25,'#a07650'),...box(-42.7,L(21),21,.25,.35,5.6,'#a07650'),...box(-29.3,L(21),21,.25,.35,5.6,'#a07650')]);
+ [[-38,25.6],[-34.6,25.6]].forEach(([x,z])=>add([x,.5,z],[...box(x,L(z)+.45,z,2,.1,.5,'#a07650'),...box(x,L(z)+.55,z-.25,2,.5,.08,'#a07650')]));
+ add([-28,1.5,24],[...box(-28.6,L(24),24,.15,2.4,.15,'#8a6847'),...box(-27.4,L(24),24,.15,2.4,.15,'#8a6847'),...box(-28,L(24)+1.1,24.05,1.9,1.1,.12,CAT.loisirs),...box(-28,L(24)+1.7,24.13,1.6,.16,.05,'#fdfcfa'),...box(-28,L(24)+1.35,24.13,1.6,.16,.05,'#fdfcfa')]);
+ house(-14,-10,14,8,3.4,{flat:1,door:CAT.sanit,sign:'SANITAIRES',signC:CAT.sanit,wall:'#efe6d6'});
+ house(12,-10.5,10,7,3.4,{sign:'SNACK',signC:CAT.resto,roof:'#869176'});
+ {const y=L(-5);flat(rect(12,-5.3,10.6,3.2),'#d8bf98',-5);
+ [[8.5,-5.3],[12,-5.1],[15.5,-5.3]].forEach(([x,z],k)=>add([x,y+1,z],[...box(x,y+.3,z,1.2,.08,1.2,'#f4efe4'),...box(x,y,z,.12,.75,.12,'#5e574d'),...box(x,y+.75,z,.07,1.5,.07,'#e8e1d3'),...gable(x,y+2.2,z,2.4,2.4,.55,k===1?'#a0605f':'#efe5d2')]));}
+ house(-17.5,-28.5,8,6,3.2,{roof:'#7d8a8f',sign:'LAVERIE',signC:CAT.sanit});
+ {const y=L(-33);add([-17.5,1.5,-33],[...box(-19.9,y,-33,.12,2.2,.12,'#7a7266'),...box(-15.1,y,-33,.12,2.2,.12,'#7a7266'),...box(-17.5,y+2.1,-33,4.8,.04,.04,'#aaa'),...['#f2f0ea','#b9cfe0','#e9a8b8','#f3d36b'].map((c,i)=>box(-19.1+i*1.1,y+1.35,-33,.7,.75,.05,c)).flat()]);}
+ house(48,-8,14,9,4.4,{roof:'#a5734d',rh:4.2,sign:'ANIMATIONS',signC:CAT.loisirs});
+ add([42,1.4,-1.2],[...box(40.8,L(-1),-1.2,.12,1,.12,'#5e574d'),...box(43.2,L(-1),-1.2,.12,1,.12,'#5e574d'),...box(42,L(-1)+.9,-1.2,3.2,2,.12,CAT.loisirs),...box(42,L(-1)+1.1,-1.12,2.8,1.6,.05,'#e3eef0')]);
+ flat(rect(-50,-10,10,6),S.lot,-10);
+ ['#e2bf55','#7d9a4c','#5f86a0','#9a948a'].forEach((c,i)=>add([-53.4+i*2,1,-11],[...box(-53.4+i*2,L(-11),-11,1.6,1.7,1.4,c),...box(-53.4+i*2,L(-11)+1.7,-11,1.7,.15,1.5,shade(c,.85)),...box(-53.4+i*2,L(-11)+.8,-10.28,.9,.5,.02,'#fdfcfa')]));
+ [-46.6,-44.6].forEach(x=>add([x,.5,-8.2],box(x,L(-8),-8.2,1.6,1.1,1.6,'#a07650')));
+ add([-51.5,1.4,-6.4],[...box(-51.5,L(-6),-6.4,.25,2.4,.25,'#7a5a3c'),...box(-51.5,L(-6)+1.2,-6.35,1.9,1.1,.14,CAT.eco)]);
+ flats.push(flatPoly(ellipse(11,39,4.6,4.3),L(39)+.05,'#efe7d6'));flats.push(flatPoly(ellipse(11,39,3.2,2.9),L(39)+.07,'#e3d9c5'));
+ add([11,1.5,38.5],[...box(11,L(39),38.5,.2,2.6,.2,'#7a7266'),...box(11,L(39)+1.4,38.6,2,1.4,.14,'#4f8f5a')]);
+ add([14.6,.6,41.6],[...box(14.6,L(41),41.6,.7,1,.4,'#bf5545')]);add([7.2,.6,36.8],[...box(7.2,L(36),36.8,.8,1.1,.4,'#4f8f5a'),...box(7.2,L(36)+.4,37.02,.4,.4,.02,'#fdfcfa')]);
+
+ /* Palier 2 : chalets */
+ const xs=[-56,-45,12,23,45,56];
+ xs.forEach((x,i)=>{const yb=L(-28);flat(rect(x,-28,9.4,7.6),S.plot,-28);
+   add([x+1.5,yb+.3,-25.4],[...box(x+1.2,yb,-25.6,4.2,.35,2.2,'#c4a57d'),...[0,1,2,3,4].flatMap(k=>box(x-.8+k,yb+.35,-24.6,.12,.7,.12,'#8a6847')),...box(x+1.2,yb+1,-24.6,4.2,.1,.12,'#8a6847'),...box(x+1.9,yb+.35,-25.7,1.2,.08,.8,'#f4efe4')]);
+   add([x-3.6,yb+.6,-24.8],[...box(x-3.6,yb,-24.8,.4,1,.4,'#a07650'),...box(x-3.6,yb+.7,-24.8,.46,.35,.46,CAT.terrain)]);
+   if(i%3===0)add([x+3.3,yb+.6,-31],[...box(x+3.4,yb+.2,-31.2,1.7,.75,3.4,['#6f8fa3','#b9785a','#e6dccb'][i%3]),...box(x+3.4,yb+.95,-31.4,1.45,.6,1.8,'#dfe8ec')]);
+   house(x,-29,7,4.4,2.6,{roof:['#7a5a40','#869176','#9c6b4a','#6f7d5c'][i%4],wall:['#d9b98e','#dcc29b','#cfae86'][i%3]});});
+ /* Palier 3 : tentes, gîte, mini-ferme */
+ const tc=['#efe6d2','#d9c7a3','#b8c4a0','#e3c9b0','#c9d4c0'];
+ [-40,-30,-20,-10,10,20,30].forEach((x,i)=>{const y=L(-47);flat(rect(x,-47,8,6.6),S.plot,-47);
+   if(i%3===1){house(x,-47.8,6,3.4,2.2,{wall:'#f6f1e6',roof:i===1?'#869176':'#b37c55',rh:1.1});}
+   else{const a=x-2,b=x+2,k=-48.6,f=-45.6,t=y+3,c=[x,y+1,-47.1],col=['#e8935f','#5f86a0','#d9b45a','#7d9a4c','#c4684a'][i%5];add([x,1,-47],[F([[a,y,k],[a,y,f],[x,t,f],[x,t,k]],col,c),F([[b,y,k],[b,y,f],[x,t,f],[x,t,k]],col,c),F([[a,y,f],[b,y,f],[x,t,f]],'#f3ead6',c),F([[x-.8,y,f+.02],[x+.8,y,f+.02],[x,y+2,f+.02]],'#5e574d',null,{nf:[0,0,1]})]);shadows.push({pts:hull(rect(x,-47,3.4,3.2),1.6),y});}
+   add([x+2.6,.5,-44.6],[...box(x+2.6,y+.75,-44.6,2.2,.12,1,'#a07650'),...box(x+2.6,y,-44.6,.15,.75,.9,'#8a6847'),...box(x+2.6,y+.4,-43.9,2.2,.1,.3,'#a07650'),...box(x+2.6,y+.4,-45.3,2.2,.1,.3,'#a07650')]);
+   add([x-3.4,.6,-43.6],[...box(x-3.4,y,-43.6,.38,.95,.38,'#a07650'),...box(x-3.4,y+.62,-43.6,.42,.32,.42,CAT.terrain)]);});
+ house(48,-46,14,10,3.4,{roof:'#6f6a8c',sign:'GÎTE',signC:CAT.hotel});
+ add([41.6,1.5,-40.4],[...box(41.6,L(-40),-40.4,.25,2.2,.25,'#7a5a3c'),...box(41.6,L(-40)+1.2,-40.35,1.8,1,.14,CAT.hotel)]);
+ {const y=L(-47),x0=-57.2,x1=-46.8,z0=-51.5,z1=-42.5;flat(rect(-52,-47,10.4,9),'#d3e3b2',-47);
+   const fs=[];for(let x=x0;x<=x1+.01;x+=1.3){fs.push(...box(x,y,z0,.14,1,.14,'#a07650'));if(Math.abs(x+52)>1.6)fs.push(...box(x,y,z1,.14,1,.14,'#a07650'));}
+   for(let z=z0;z<=z1+.01;z+=1.3)fs.push(...box(x0,y,z,.14,1,.14,'#a07650'),...box(x1,y,z,.14,1,.14,'#a07650'));
+   [.45,.82].forEach(h=>fs.push(...box(-52,y+h,z0,10.4,.08,.06,'#a07650'),...box(x0,y+h,-47,.06,.08,9,'#a07650'),...box(x1,y+h,-47,.06,.08,9,'#a07650'),...box(-55.3,y+h,z1,3.8,.08,.06,'#a07650'),...box(-48.7,y+h,z1,3.8,.08,.06,'#a07650')));
+   add([-52,.5,-47.5],fs);
+   add([-52,2,-42.5],[...box(-53.5,y,-42.5,.35,3,.35,'#a07650'),...box(-50.5,y,-42.5,.35,3,.35,'#a07650'),...box(-52,y+2.8,-42.5,4,.9,.3,CAT.sanit)],{p:[-52,y+3.25,-42.3],t:'LA FERME',fs:.6});
+   house(-55,-50,4.4,3.2,2.4,{wall:'#b06e52',roof:'#7a5a40',nodoor:1,shut:'#f3efe6'});
+   [[-50,-48.6,'#f6f3ec'],[-48.6,-47.2,'#f6f3ec'],[-51.4,-46.6,'#efe9dd'],[-49,-49.8,'#8a6a4d']].forEach(([x,z,c])=>add([x,.6,z],[...box(x,y+.3,z,.9,.7,1.3,c),...box(x,y+.6,z+.75,.45,.45,.4,'#4a4741')]));
+   [[-56.2,-45.6],[-56.2,-44.4]].forEach(([x,z])=>add([x,.5,z],box(x,y,z,1.1,.9,1.1,'#e2c46f')));}
+ /* Panneaux d'identification devant chaque espace */
+ const SG=[[0,0],[-7,6.6],[9,-4],null,null,[-11,-7],[5.5,4.8],[9,3],[8.5,4.8],[-6,4],[-9,6.6],[5.6,5.6],[5.6,3.6],null,null,null,null];
+ ZONES.forEach((z,i)=>{const o=SG[i];if(!o||(!o[0]&&!o[1]))return;const sx=z.p[0]+o[0],sz=z.p[1]+o[1],y=L(sz);add([sx,y+1,sz],[...box(sx-.7,y,sz,.18,2.1,.18,'#7a5a3c'),...box(sx+.7,y,sz,.18,2.1,.18,'#7a5a3c'),...box(sx,y+1.1,sz+.05,1.9,1.1,.14,CAT[z.c]),...box(sx,y+1.75,sz+.08,1.3,.22,.14,'#fdfcfa')]);});
+ return{objs,flats,shadows};
+}
+
+/* Arbres et haies */
+const FOOT=[[-13,13,47,64],[-25,-7,30,45],[28,41,31,42],[-55,-29,32,48],[-70,-44,2,25],[-45,-26,15,28],[-27,-9,5,19],[-10,10,1,10],[16,47,3,25],[-23,-5,-16,-3],[5,19,-16,-2.5],[5,18,33,46],[39,57,-15,0],[-57,-42,-15,-4],[-62,62,-34,-23],[-46,36,-52,-42],[39,57,-53,-39],[-60,-44,-54,-40]];
+const TREES=(()=>{const r=rnd(11),out=[];const free=(x,z,m)=>{if(!inIsland(x,z,.92))return false;if(FOOT.some(e=>x>e[0]-m&&x<e[1]+m&&z>e[2]-m&&z<e[3]+m))return false;
+  if(CUTS.some(c=>Math.abs(z-c)<1.6))return false;
+  for(const P of PATHS)for(const p of P.s){const rr=P.w/2+m+.4;if((p[0]-x)**2+(p[1]-z)**2<rr*rr)return false;}
+  for(const t of out)if((t.x-x)**2+(t.z-z)**2<(3.8*Math.max(t.s,1))**2)return false;return true;};
+  for(let i=0;i<5000&&out.length<115;i++){const x=-72+r()*144,z=-58+r()*116,s=.8+r()*.5;if(free(x,z,1.4*s))out.push({x,z,s,k:r()<.25?'pine':'round',v:r()});}
+  xs2=[-56,-45,12,23,45,56];xs2.forEach((x,i)=>{if(i<xs2.length-1&&xs2[i+1]-x<12)for(let z=-31.4;z<=-24.8;z+=1.1)out.push({x:(x+xs2[i+1])/2,z,s:.4,k:'bush',v:.5});});
+  [-40,-30,-20,10,20].forEach(x=>{for(let z=-50;z<=-44.2;z+=1.1)out.push({x:x+5,z,s:.38,k:'bush',v:.3});});
+  for(let i=0;i<6;i++)for(let k=0;k<2;k++)out.push({x:-21.4+i*1.1,z:43+k*.9,s:.32,k:'lav',v:0});
+  return out;})();
+var xs2;
+
+/* ---------- Rendu ---------- */
+const f2=v=>v.toFixed(2);
+function render(print){
+ const ph=S.phi,th=S.th,R=[Math.cos(ph),0,-Math.sin(ph)],VV=[Math.sin(ph)*Math.cos(th),Math.sin(th),Math.cos(ph)*Math.cos(th)],U=[-Math.sin(ph)*Math.sin(th),Math.cos(th),-Math.cos(ph)*Math.sin(th)];
+ const P=p=>[dot(p,R),-dot(p,U)];
+ const poly=(f,extra)=>{const n=f.nf||f.n;let dv=f.flatN?1:dot(n,VV);if(dv<=1e-3)return'';
+   const lit=f.flatN?1:.66+.34*Math.max(0,dot(n,LIGHT))+(n[1]>.9?.04:0);
+   const fill=f.col===S.riser?'url(#stone)':f.col.startsWith('#')?shade(f.col,lit):f.col;
+   return `<polygon points="${f.pts.map(p=>P(p).map(f2).join(',')).join(' ')}" fill="${fill}"${extra||''}/>`;};
+ const st=` stroke="${S.stroke}" stroke-width="${S.sw}" stroke-linejoin="round" stroke-opacity=".5"`;
+ let out='',defs='';
+ BANDS.slice().sort((a,b)=>dot([0,0,(a.lo+a.hi)/2],VV)-dot([0,0,(b.lo+b.hi)/2],VV)).forEach(b=>{
+   const y=b.i*STEP,ctr=[0,(y-7)/2,(Math.max(b.lo,-62)+Math.min(b.hi,62))/2],pts=b.p;
+   for(let i=0;i<pts.length;i++){const a=pts[i],c=pts[(i+1)%pts.length],riser=Math.abs(a[1]-c[1])<1e-6&&CUTS.includes(a[1]);
+     out+=poly(F([[a[0],y,a[1]],[c[0],y,c[1]],[c[0],-7,c[1]],[a[0],-7,a[1]]],riser?S.riser:S.cliff,ctr),st);}
+   out+=poly(F(pts.map(p=>[p[0],y,p[1]]),S.bands[b.i],null,{flatN:1}),st);});
+ const sc=scene();
+ sc.flats.forEach(f=>out+=poly(f,st));
+ /* Allées + escaliers + noms */
+ let pB='',pI='',pS='',pN='';
+ PATHS.forEach((pa,k)=>{const w=pa.w*.92,pts=pa.s;
+   const runs=[[]];pts.forEach((p,i)=>{if(i){const q=pts[i-1];if(lvl(q[1])!==lvl(p[1])){const c=CUTS.find(c=>(q[1]-c)*(p[1]-c)<=0),t=(c-q[1])/(p[1]-q[1]),m=[q[0]+(p[0]-q[0])*t,c];
+       runs[runs.length-1].push(m);
+       const lo=Math.min(Hz(q[1]),Hz(p[1])),hi=Math.max(Hz(q[1]),Hz(p[1])),xl=m[0]-w*.42,xr=m[0]+w*.42,n=Math.round((hi-lo)/.7);
+       pS+=`<polygon points="${[[xl,lo,c+.05],[xr,lo,c+.05],[xr,hi,c+.05],[xl,hi,c+.05]].map(v=>P(v).map(f2).join(',')).join(' ')}" fill="#d8c7a5" stroke="#9c8562" stroke-width=".18"/>`;
+       for(let j=1;j<n;j++){const yy=lo+(hi-lo)*j/n,a2=P([xl,yy,c+.06]),b2=P([xr,yy,c+.06]);pS+=`<line x1="${f2(a2[0])}" y1="${f2(a2[1])}" x2="${f2(b2[0])}" y2="${f2(b2[1])}" stroke="#9c8562" stroke-width=".16"/>`;}
+       runs.push([m]);}}runs[runs.length-1].push(p);});
+   let best=null;
+   runs.forEach(run=>{if(run.length<2)return;const y=Hz(run[Math.floor(run.length/2)][1])+.07;
+     const side=ww=>{const Lp=[],Rp=[];run.forEach((p,i)=>{const a=run[Math.max(0,i-1)],b=run[Math.min(run.length-1,i+1)];let tx=b[0]-a[0],tz=b[1]-a[1];const l=Math.hypot(tx,tz)||1;tx/=l;tz/=l;
+       Lp.push([p[0]-tz*ww/2,y,p[1]+tx*ww/2]);Rp.push([p[0]+tz*ww/2,y,p[1]-tx*ww/2]);});return Lp.concat(Rp.reverse()).map(v=>P(v).map(f2).join(',')).join(' ');};
+     pB+=`<polygon points="${side(w+.9)}" fill="${S.path[0]}"/>`;pI+=`<polygon points="${side(w)}" fill="${S.path[1]}"/>`;
+     if(!best||run.length>best.r.length)best={r:run,y};});
+   if(pa.n&&best){let q=best.r.map(p=>P([p[0],best.y,p[1]]));const dx=q[q.length-1][0]-q[0][0],dy=q[q.length-1][1]-q[0][1];if(Math.abs(dx)>Math.abs(dy)?dx<0:dy<0)q=q.reverse();
+     defs+=`<path id="al${k}" d="M${q.map(p=>p.map(f2).join(' ')).join('L')}"/>`;
+     pN+=`<text font-size="1.55" font-weight="700" fill="#8a6d4a" letter-spacing=".12" font-family="Karla,sans-serif" dy=".52"><textPath href="#al${k}" startOffset="${k===0?'28%':k===2||k===3?'62%':'50%'}" text-anchor="middle">${pa.n}</textPath></text>`;}});
+ out+=pB+pI+pS;
+ /* Ombres */
+ let sh='';sc.shadows.forEach(o=>{sh+=`<polygon points="${o.pts.map(p=>P([p[0],o.y+.08,p[1]]).map(f2).join(',')).join(' ')}"/>`;});
+ TREES.forEach(t=>{if(t.k!=='round'&&t.k!=='pine')return;const y=Hz(t.z),h=5*t.s,dx=-LIGHT[0]/LIGHT[1]*h*.6,dz=-LIGHT[2]/LIGHT[1]*h*.6;sh+=`<polygon points="${ellipse(t.x+dx,t.z+dz,1.9*t.s,1.5*t.s,14).map(p=>P([p[0],y+.08,p[1]]).map(f2).join(',')).join(' ')}"/>`;});
+ out+=`<g fill="#2e3b1c" opacity=".12">${sh}</g>`;
+ /* Objets, arbres, personnages triés du fond vers l'avant */
+ const items=sc.objs.map(o=>{let s=o.fs.map(f=>poly(f,st)).join('');if(o.txt){const q=P(o.txt.p);s+=`<text x="${f2(q[0])}" y="${f2(q[1]+o.txt.fs*.36)}" text-anchor="middle" font-size="${o.txt.fs}" font-weight="700" letter-spacing=".05" fill="#fdfcfa" font-family="Karla,sans-serif"${o.txt.v?` transform="rotate(-90 ${f2(q[0])} ${f2(q[1])})"`:''}>${o.txt.t}</text>`;}return{d:dot(o.c,VV),s};});
+ TREES.forEach(t=>{const y=Hz(t.z),b=P([t.x,y,t.z]);let s='';
+   if(t.k==='lav'){const m=P([t.x,y+.4,t.z]);s=`<ellipse cx="${f2(m[0])}" cy="${f2(m[1])}" rx=".5" ry=".38" fill="#a497c9"/>`;}
+   else{const h=(t.k==='bush'?2.2:5.2)*t.s,r=(t.k==='bush'?1.6:1.9)*t.s,col=S.tree[Math.floor(t.v*S.tree.length)];
+   if(t.k==='pine'){const a=P([t.x,y+h*1.15,t.z]),m=P([t.x,y+h*.25,t.z]),m2=P([t.x,y+h*.6,t.z]);s=`<line x1="${f2(b[0])}" y1="${f2(b[1])}" x2="${f2(m[0])}" y2="${f2(m[1])}" stroke="${S.trunk}" stroke-width=".45"/><polygon points="${f2(m2[0])},${f2(a[1])} ${f2(m[0]+r*.95)},${f2(m[1])} ${f2(m[0]-r*.95)},${f2(m[1])}" fill="${shade(col,.86)}"${st}/><polygon points="${f2(m2[0])},${f2(a[1])} ${f2(m[0])},${f2(m[1])} ${f2(m[0]-r*.95)},${f2(m[1])}" fill="${shade(col,1.02)}"/>`;}
+   else{const m=P([t.x,y+h*.7,t.z]),k2=P([t.x,y+h*.45,t.z]);s=(t.k==='bush'?'':`<line x1="${f2(b[0])}" y1="${f2(b[1])}" x2="${f2(k2[0])}" y2="${f2(k2[1])}" stroke="${S.trunk}" stroke-width=".5"/>`)+`<circle cx="${f2(m[0])}" cy="${f2(m[1])}" r="${f2(r)}" fill="${col}"${st}/><circle cx="${f2(m[0]+r*.3)}" cy="${f2(m[1]+r*.3)}" r="${f2(r*.55)}" fill="${shade(col,.88)}" opacity=".6"/><circle cx="${f2(m[0]-r*.35)}" cy="${f2(m[1]-r*.35)}" r="${f2(r*.42)}" fill="#fff" opacity=".16"/>`;}}
+   items.push({d:dot([t.x,y,t.z],VV),s});});
+ SPR.forEach(o=>{const y=Hz(o.z),q=a=>P([o.x,y+a,o.z]);let s='';
+   if(o.k==='p'){const b=q(0),m=q(.85),h=q(1.75);s=`<ellipse cx="${f2(b[0]+.25)}" cy="${f2(b[1])}" rx=".45" ry=".16" fill="#000" opacity=".15"/><rect x="${f2(m[0]-.33)}" y="${f2(m[1]-.55)}" width=".66" height="1.15" rx=".3" fill="${o.c}"/><circle cx="${f2(h[0])}" cy="${f2(h[1])}" r=".3" fill="#e8c4a0"/>`;}
+   else if(o.k==='bike'){const a=P([o.x-.6,y+.45,o.z]),b=P([o.x+.6,y+.45,o.z]),t=P([o.x,y+.95,o.z]);s=`<circle cx="${f2(a[0])}" cy="${f2(a[1])}" r=".42" fill="none" stroke="#3b362e" stroke-width=".12"/><circle cx="${f2(b[0])}" cy="${f2(b[1])}" r=".42" fill="none" stroke="#3b362e" stroke-width=".12"/><polyline points="${f2(a[0])},${f2(a[1])} ${f2(t[0])},${f2(t[1])} ${f2(b[0])},${f2(b[1])}" fill="none" stroke="#bf5545" stroke-width=".14"/>`;}
+   else if(o.k==='duck'){const m=q(.15);s=`<ellipse cx="${f2(m[0])}" cy="${f2(m[1])}" rx=".55" ry=".28" fill="#fbf8f2"/><circle cx="${f2(m[0]+.38)}" cy="${f2(m[1]-.3)}" r=".2" fill="#5f7a55"/><path d="M${f2(m[0]+.55)} ${f2(m[1]-.3)}h.22" stroke="#e2a14a" stroke-width=".12"/>`;}
+   else if(o.k==='ball'){const m=q(.4);s=`<circle cx="${f2(m[0])}" cy="${f2(m[1])}" r=".4" fill="#fdfcfa" stroke="#bf5545" stroke-width=".16"/>`;}
+   else if(o.k==='boule'){const m=q(.2);s=`<circle cx="${f2(m[0])}" cy="${f2(m[1])}" r=".22" fill="#a9a9ad"/>`;}
+   else if(o.k==='hen'){const m=q(.25);s=`<ellipse cx="${f2(m[0])}" cy="${f2(m[1])}" rx=".3" ry=".22" fill="${o.c}"/><circle cx="${f2(m[0]+.22)}" cy="${f2(m[1]-.2)}" r=".1" fill="#bf5545"/>`;}
+   items.push({d:dot([o.x,y,o.z],VV)+.3,s});});
+ items.sort((a,b)=>a.d-b.d).forEach(i=>out+=i.s);
+ /* Cadre resserré */
+ let fa=1e9,fb=-1e9,fc=1e9,fd=-1e9;OUT.forEach(p=>{const q=P([p[0],Hz(p[1]),p[1]]);fa=Math.min(fa,q[0]);fb=Math.max(fb,q[0]);fc=Math.min(fc,q[1]);fd=Math.max(fd,q[1]);});
+ const ix=(fb-fa)*.035;let vx=fa+ix,vw=fb-fa-ix*2,vy=fc-7,vh=fd+1-vy;
+ if(!print){FR.vb=FR.vb||[vx,vy,vw,vh];[vx,vy,vw,vh]=FR.vb;}
+ /* Noms posés sur le plan */
+ let pins='';const placed=[],soft=[];const A=ZONES.map((z,i)=>{const y=Hz(z.p[1]),g=P([z.p[0],y+z.t,z.p[1]]);let a=P([z.p[0],y+z.t+1.4,z.p[1]]);if(z.lp==='b'||z.lp==='bl')a=[g[0],g[1]+8.6];return{i,z,g,a,w:z.n.length*.77+1.7};});
+ A.forEach(o=>{placed.push([o.a[0]-2,o.a[1]-2,o.a[0]+2,o.a[1]+2]);soft.push([o.g[0]-5.5,o.g[1]-1,o.g[0]+5.5,o.g[1]+6.5]);});
+ const ovl=(b,q)=>Math.max(0,Math.min(b[2]+1.2,q[2])-Math.max(b[0]-1.2,q[0]))*Math.max(0,Math.min(b[3]+1,q[3])-Math.max(b[1]-1,q[1]));
+ const PREF=o=>({r:[2.6,-1.2],l:[-3.4-o.w,-1.2],t:[-o.w/2,-4.8],u:[-o.w/2,2.5],al:[-2.2-o.w,-3.4],ar:[2.2,-3.4]})[o.z.lp];
+ A.slice().sort((p,q)=>(q.z.f||0)-(p.z.f||0)||(q.z.lp?1:0)-(p.z.lp?1:0)||p.a[1]-q.a[1]).forEach(o=>{
+   const C=o.z.f?[PREF(o)]:(o.z.lp?[PREF(o)]:[]).concat([[2.6,-1.6],[-2.6-o.w,-1.6],[-o.w/2,-5.4],[2.6,-4.6],[-2.6-o.w,-4.6],[-o.w/2,-8.6],[2.6,-7.6],[-2.6-o.w,-7.6],[-o.w/2,2.3],[2.6,1.4],[-2.6-o.w,1.4],[3,-11],[-3-o.w,-11],[-o.w/2,-12],[-o.w/2,5.6]]);
+   let best=null;for(const c of C){const bx=[o.a[0]+c[0],o.a[1]+c[1],o.a[0]+c[0]+o.w,o.a[1]+c[1]+2.4];
+     const ov=placed.reduce((s,q,j)=>s+ovl(bx,q)*30,0)+(bx[0]<vx+1||bx[2]>vx+vw-1||bx[1]<vy+1?1e4:0)+.35*soft.reduce((s,q)=>s+ovl(bx,q),0);
+     if(!best||ov<best.ov-1e-6)best={ov,bx};if(ov<.01)break;}
+   const k=FR.off[o.i]||(FR.off[o.i]=[best.bx[0]-o.a[0],best.bx[1]-o.a[1]]);o.b=[o.a[0]+k[0],o.a[1]+k[1],o.a[0]+k[0]+o.w,o.a[1]+k[1]+2.4];placed.push(o.b);});
+ A.forEach(o=>{const c=CAT[o.z.c],b=o.b,kx=Math.max(b[0]+1.2,Math.min(b[2]-1.2,o.a[0])),ky=Math.max(b[1],Math.min(b[3],o.a[1]));
+   pins+=`<g class="pin" data-i="${o.i}" tabindex="0" role="button" aria-label="${o.z.n}">${o.z.lp==='b'||o.z.lp==='bl'?'':`<line x1="${f2(o.g[0])}" y1="${f2(o.g[1])}" x2="${f2(o.a[0])}" y2="${f2(o.a[1])}" stroke="#fdfcfa" stroke-width=".4"/>`}<line x1="${f2(o.a[0])}" y1="${f2(o.a[1])}" x2="${f2(kx)}" y2="${f2(ky)}" stroke="${c}" stroke-width=".45"/>
+     <g class="l" transform="translate(0 ${f2(.45*Math.sin(performance.now()/1500+o.i*1.7))})"><rect x="${f2(b[0])}" y="${f2(b[1])}" width="${f2(b[2]-b[0])}" height="2.4" rx="1.2" fill="#fdfaf3" fill-opacity=".93" stroke="${c}" stroke-width=".25"/><text x="${f2(b[0]+.85)}" y="${f2(b[1]+1.69)}" font-size="1.45" font-weight="600" fill="#3b362e" font-family="Karla,sans-serif">${o.z.n}</text></g>
+     <circle class="d" cx="${f2(o.a[0])}" cy="${f2(o.a[1])}" r="1.7" fill="${c}" stroke="#fdfcfa" stroke-width=".45"/><text x="${f2(o.a[0])}" y="${f2(o.a[1]+.68)}" text-anchor="middle" font-size="1.9" font-weight="700" fill="#fff" font-family="Karla,sans-serif">${o.i+1}</text></g>`;});
+ /* Fond */
+ const bg=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe5ec"/><stop offset=".55" stop-color="#f3efe2"/><stop offset="1" stop-color="#efe6d3"/></linearGradient>
+  <pattern id="stone" width="3.2" height="1.5" patternUnits="userSpaceOnUse"><rect width="3.2" height="1.5" fill="#a58c68"/><rect x=".08" y=".08" width="1.9" height=".62" rx=".2" fill="#cdb894"/><rect x="2.08" y=".08" width="1.04" height=".62" rx=".2" fill="#c3ac86"/><rect x=".08" y=".83" width=".9" height=".6" rx=".2" fill="#c6b08b"/><rect x="1.06" y=".83" width="2.06" height=".6" rx=".2" fill="#d2be9b"/></pattern>${defs}</defs>
+  <rect x="${f2(vx)}" y="${f2(vy-40)}" width="${f2(vw)}" height="${f2(vh+90)}" fill="none"/><circle cx="${f2(vx+vw*.86)}" cy="${f2(vy+vh*.12)}" r="5" fill="#f6dc9a"/>`;
+ /* Version impression : titre + légende intégrée */
+ let extra='';
+ if(print){const top=9,cols=4,cw=vw/cols,rows=Math.ceil(ZONES.length/cols),lh=4.2,lgH=rows*lh+12;
+   extra=`<rect x="${f2(vx)}" y="${f2(vy-top)}" width="${f2(vw)}" height="${top}" fill="#fdfcfa"/><text x="${f2(vx+4)}" y="${f2(vy-top+6.2)}" font-size="4.6" font-family="Newsreader,Georgia,serif" fill="#3b362e">Camping <tspan fill="#8a5e3e" font-style="italic">Plan Naturel</tspan> · plan du camping</text>
+     <rect x="${f2(vx)}" y="${f2(vy+vh)}" width="${f2(vw)}" height="${f2(lgH)}" fill="#fdfcfa"/><line x1="${f2(vx+4)}" x2="${f2(vx+vw-4)}" y1="${f2(vy+vh+.2)}" y2="${f2(vy+vh+.2)}" stroke="#ded4c5" stroke-width=".3"/>`+
+     ZONES.map((z,i)=>{const cx=vx+4+(i%cols)*cw,cy=vy+vh+7+Math.floor(i/cols)*lh;return `<circle cx="${f2(cx+1.6)}" cy="${f2(cy-.8)}" r="1.6" fill="${CAT[z.c]}"/><text x="${f2(cx+1.6)}" y="${f2(cy-.15)}" text-anchor="middle" font-size="1.8" font-weight="700" fill="#fff" font-family="Karla,sans-serif">${i+1}</text><text x="${f2(cx+4.2)}" y="${f2(cy)}" font-size="2.2" fill="#3b362e" font-family="Karla,sans-serif">${z.n}</text>`;}).join('')+
+     `<text x="${f2(vx+vw-4)}" y="${f2(vy+vh+lgH-3)}" text-anchor="end" font-size="1.8" fill="#766f63" font-family="Karla,sans-serif">Urgences : 112 · Accueil : voir n° 2</text>`;
+   vy-=top;vh+=top+lgH;}
+ return `<svg viewBox="${f2(vx)} ${f2(vy)} ${f2(vw)} ${f2(vh)}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan illustré du camping en coteau">${bg}${out}${pins}${extra}</svg>`;
+}
+
+/* ---------- Interface ---------- */
+const fig=document.getElementById('fig'),side=document.getElementById('side'),sel=new Map();
+let labels=true,cur=null;
+fig.innerHTML=render(false);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+/* Prix unitaires indicatifs HT par type de support (à ajuster ici) */
+const PRICE={totem:1450,lettres:390,bimat:690,vitrine:340,panneau:95,pavillon:129,plaque:45,route:79,adhesif:39,picto:29,plan:290,cles:149,boite:189,tapis:89,porte:120,chevalet:149,fleche:220,ardoise:119,menu:180,bache:110,compteur:135,passetete:260,borne:69,cadre:79,accroche:12,livret:290,carte:95,flyer:190,vecteur:60,outil:25,pochettes:390};
+const price=(i,k)=>PRICE[TYPES[i][k]]||95;
+const eur=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:0})+' €';
+const keyOf=t=>{for(let i=0;i<SUP.length;i++){const k=SUP[i].items.findIndex(it=>it[0]===t);if(k>=0)return i+'|'+k;}return null;};
+const PACKS=[
+ {n:"Pack réglementaire",d:"Les affichages obligatoires : classement, urgences, piscine, aire de jeux, évacuation, règlement intérieur.",t:["Panonceau de classement","Numéros d'urgence","Accessibilité PMR","Règlement de la piscine","Profondeurs de bassins","Panneau aire de jeux réglementaire","Point de rassemblement","Consignes & plan d'évacuation","Risques incendie & inondation","Règlement intérieur officiel","Secours & urgences","Signalisation routière intérieure"]},
+ {n:"Pack accueil & orientation",d:"Être vu depuis la route, puis guider chaque client jusqu’à son emplacement.",t:["Enseigne & totem d'entrée","Panneau d'entrée & tarifs","Enseigne « Réception »","Horaires d'ouverture","Plan de comptoir","Bloc plan « Vous êtes ici »","Fléchage directionnel","Numérotation des emplacements"]},
+ {n:"Pack éco-gestes",d:"Tri, compost, eau et lumière : sensibiliser sans culpabiliser.",t:["Panneaux de tri sélectif","Adhésifs pour conteneurs","Compostage","Panneaux éco-responsables","Éco-gestes eau & lumière","Éco-gestes laverie"]}
+].map(p=>({...p,keys:p.t.map(keyOf).filter(Boolean)}));
+const zoneKeys=i=>SUP[i].items.map((_,k)=>i+'|'+k);
+const sumKeys=ks=>ks.reduce((s,k)=>{const[i,j]=k.split('|').map(Number);return s+price(i,j);},0);
+function totals(){let sub=0;const disc=new Set(),lines=[];sel.forEach((q,k)=>{const[i,j]=k.split('|').map(Number);sub+=price(i,j)*q;});
+  const full=ks=>ks.length&&ks.every(k=>sel.has(k));
+  PACKS.forEach(p=>{if(full(p.keys)){lines.push(p.n);p.keys.forEach(k=>disc.add(k));}});
+  SUP.forEach((_,i)=>{const ks=zoneKeys(i);if(full(ks)){lines.push('Pack '+ZONES[i].n);ks.forEach(k=>disc.add(k));}});
+  let d=0;disc.forEach(k=>{const[i,j]=k.split('|').map(Number);d+=price(i,j)*sel.get(k)*.1;});d=Math.round(d);
+  return{sub,d,ht:sub-d,tva:Math.round((sub-d)*.2),ttc:Math.round((sub-d)*1.2),lines};}
+function legend(){cur=null;side.innerHTML=`<div class="sec">Packs prêts à poser · −10 %</div><div class="packs">${PACKS.map((p,n)=>{const t=sumKeys(p.keys);return `<div class="pack"><h3>${esc(p.n)}<span class="badge">${p.keys.length} supports</span></h3><p>${esc(p.d)}</p><div class="row"><span class="price"><s>${eur(t)}</s>${eur(Math.round(t*.9))} <small>HT</small></span><button class="add" data-pack="${n}">+ Ajouter le pack</button></div></div>`;}).join('')}</div>`;}
+function fiche(i){cur=i;const z=ZONES[i],d=SUP[i],t=sumKeys(zoneKeys(i));
+  side.innerHTML=`<div class="fiche"><button class="back" data-back>← Légende</button><div class="cat" style="--c:${CAT[z.c]}"><i></i>${i+1} · ${esc(CATN[z.c])}</div><h2>${esc(z.n)}</h2><p class="intro">${esc(d.intro)}</p>
+   <div class="zpack"><span>Tout l’espace · ${d.items.length} supports<br><b class="price"><s style="color:var(--muted);font-weight:400;font-size:12.5px">${eur(t)}</s> ${eur(Math.round(t*.9))}</b> <small>HT</small></span>${zoneKeys(i).every(k=>sel.has(k))?'<button class="add on" disabled>✓ Pack complet −10 %</button>':`<button class="add" data-zpack="${i}">Tout retenir · −10 %</button>`}</div>
+   ${d.items.map((it,k)=>{const key=i+'|'+k,on=sel.has(key);const cc=CAT[it[3]||z.c];return `<div class="card"><div class="thumb" aria-hidden="true">${sup(TYPES[i][k],cc)}</div><div><h3>${esc(it[0])}</h3><p>${esc(it[1])}</p><div class="row"><span class="tag">${esc(it[2])}</span><span class="price">dès ${eur(price(i,k))} <small>HT</small></span><button class="add${on?' on':''}" data-add="${key}">${on?'✓ Retenu':'+ Retenir'}</button></div></div></div>`;}).join('')}</div>`;
+  side.scrollTop=0;fig.querySelectorAll('.pin').forEach(p=>p.classList.toggle('hl',p.dataset.i==i));}
+const flash=(b,txt)=>{const o=b.textContent;b.textContent=txt;b.classList.add('on');setTimeout(()=>{b.textContent=o;b.classList.remove('on');},1400);};
+side.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i!=null)fiche(+b.dataset.i);else if(b.hasAttribute('data-back')){legend();hl(-1,false);}
+  else if(b.dataset.pack!=null){PACKS[+b.dataset.pack].keys.forEach(k=>{if(!sel.has(k))sel.set(k,1);});upd();flash(b,'✓ Pack ajouté');}
+  else if(b.dataset.zpack!=null){zoneKeys(+b.dataset.zpack).forEach(k=>{if(!sel.has(k))sel.set(k,1);});upd();fiche(cur);}
+  else if(b.dataset.add){const k=b.dataset.add;sel.has(k)?sel.delete(k):sel.set(k,1);const on=sel.has(k);b.classList.toggle('on',on);b.textContent=on?'✓ Retenu':'+ Retenir';upd();}});
+function hl(i,on){fig.querySelectorAll('.pin').forEach(p=>{const m=p.dataset.i==i&&on||p.dataset.i==cur;p.classList.toggle('hl',m);});const p=fig.querySelector(`.pin[data-i="${i}"]`);if(on&&p&&p!==p.parentNode.lastElementChild)p.parentNode.appendChild(p);}
+side.addEventListener('mouseover',e=>{const b=e.target.closest('.lg button');if(b)hl(b.dataset.i,true);});
+side.addEventListener('mouseout',e=>{const b=e.target.closest('.lg button');if(b)hl(b.dataset.i,false);});
+fig.addEventListener('mouseover',e=>{const p=e.target.closest('.pin');if(p)hl(p.dataset.i,true);});
+fig.addEventListener('mouseout',e=>{const p=e.target.closest('.pin');if(p)hl(p.dataset.i,false);});
+fig.addEventListener('click',e=>{const p=e.target.closest('.pin');if(p)fiche(+p.dataset.i);});
+fig.addEventListener('keydown',e=>{const p=e.target.closest('.pin');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fiche(+p.dataset.i);}});
+const $=id=>document.getElementById(id);
+function selText(){const T=totals();let t='Demande de devis : signalétique\n\nClient : '+($('fN').value||'—')+'\nCamping : '+($('fC').value||'—')+'\nE-mail : '+($('fE').value||'—')+'\nTéléphone : '+($('fT').value||'—')+'\n';
+  if($('fM').value)t+='\nMessage :\n'+$('fM').value+'\n';
+  ZONES.forEach((z,i)=>{const its=SUP[i].items.map((it,k)=>({it,k})).filter(o=>sel.has(i+'|'+o.k));if(its.length){t+='\n'+z.n+'\n';its.forEach(o=>{const q=sel.get(i+'|'+o.k);t+='  - '+o.it[0]+' ('+o.it[2]+') × '+q+' : '+eur(price(i,o.k)*q)+' HT\n';});}});
+  t+='\nSous-total : '+eur(T.sub)+' HT';if(T.d)t+='\nRemise packs (−10 %) : −'+eur(T.d)+' ('+T.lines.join(', ')+')';t+='\nTotal : '+eur(T.ht)+' HT · '+eur(T.ttc)+' TTC\n(prix indicatifs, pose non comprise)';return t;}
+function renderDq(){const L=$('dqList');if(!sel.size){L.innerHTML='<p class="note2" style="padding:20px 0">Aucun support retenu. Ouvrez un espace du plan et cliquez « + Retenir », ou ajoutez un pack.</p>';$('dqSum').innerHTML='';return;}
+  L.innerHTML=ZONES.map((z,i)=>{const ks=zoneKeys(i).filter(k=>sel.has(k));if(!ks.length)return'';return `<div class="dqz">${i+1}. ${esc(z.n)}</div>`+ks.map(k=>{const j=+k.split('|')[1],q=sel.get(k);return `<div class="dql"><span>${esc(SUP[i].items[j][0])}</span><span class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="Moins">−</button><span>${q}</span><button type="button" data-q="${k}" data-d="1" aria-label="Plus">+</button></span><span class="price">${eur(price(i,j)*q)}</span><button type="button" class="rm" data-rm="${k}" aria-label="Retirer">×</button></div>`;}).join('');}).join('');
+  const T=totals();$('dqSum').innerHTML=`<div class="tot"><span>Sous-total</span><span>${eur(T.sub)} HT</span>${T.d?`<span class="d">Remise packs −10 %<br><small>${esc(T.lines.join(' · '))}</small></span><span class="d">−${eur(T.d)}</span>`:''}<span>TVA 20 %</span><span>${eur(T.tva)}</span><span class="g">Total</span><span class="g">${eur(T.ht)} HT<br><small style="font-weight:500">${eur(T.ttc)} TTC</small></span></div>`;}
+function upd(){let n=0;sel.forEach(q=>n+=q);$('selN').textContent=n;const T=totals();$('selTot').innerHTML=sel.size?`${n} support${n>1?'s':''} · <b>${eur(T.ht)}</b> HT${T.d?` <span class="badge">−${eur(T.d)}</span>`:''}`:'Aucun support retenu';if($('dq').open)renderDq();}
+$('bSel').onclick=()=>{renderDq();$('dqMsg').textContent='';try{$('dq').showModal();}catch(_){$('dq').setAttribute('open','');}};
+$('dqClose').onclick=()=>$('dq').close();
+$('dqList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm){sel.delete(b.dataset.rm);}else if(b.dataset.q){const k=b.dataset.q,q=Math.max(0,sel.get(k)+(+b.dataset.d));q?sel.set(k,q):sel.delete(k);}upd();renderDq();if(cur!=null)fiche(cur);});
+$('dqForm').addEventListener('submit',e=>{e.preventDefault();const m=$('dqMsg');
+  if(!sel.size){m.textContent='Ajoutez au moins un support avant d’envoyer.';return;}
+  if(!$('fN').value.trim()||!/^\S+@\S+\.\S+$/.test($('fE').value.trim())){m.textContent='Indiquez votre nom et une adresse e-mail valide.';return;}
+  const subj='Demande de devis signalétique'+($('fC').value?' – '+$('fC').value:''),body=selText();
+  const a=document.createElement('a');a.href='mailto:contact@plannaturel.fr?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  m.textContent='Votre messagerie devrait s’ouvrir avec la demande prête. Sinon, copiez le texte et envoyez-le à contact@plannaturel.fr.';});
+$('bCopy').onclick=async()=>{const m=$('dqMsg'),t=selText();try{await navigator.clipboard.writeText(t);m.textContent='Texte du devis copié ✓ À coller dans un e-mail à contact@plannaturel.fr.';}catch(_){m.textContent='Copie impossible ici : sélectionnez le texte ci-dessous.';const ta=document.createElement('textarea');ta.value=t;ta.rows=8;ta.style.width='100%';m.after(ta);ta.select();}};
+document.getElementById('bLbl').onclick=e=>{labels=!labels;e.currentTarget.textContent=labels?'Masquer les noms':'Afficher les noms';fig.querySelectorAll('.pin .l').forEach(g=>g.style.display=labels?'':'none');};
+const printImage=()=>{const svg=render(true).replace(/&(?!amp;|lt;|gt;|quot;|#)/g,'&amp;'),vb=svg.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number),W=3600,H=Math.round(W*vb[3]/vb[2]);
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fdfcfa';g.fillRect(0,0,W,H);g.drawImage(img,0,0,W,H);
+    try{document.getElementById('dImg').src=c.toDataURL('image/png');}catch(_){document.getElementById('dImg').src=img.src;}try{dlg.showModal();}catch(_){dlg.setAttribute('open','');}};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ',`<svg width="${W}" height="${H}" `));};
+legend();upd();
+/* Liens des pages signalétique : plan-3d-signaletique.html#accueil ouvre directement la fiche de l'espace */
+const openHash=()=>{if(location.hash.length>1){const id=decodeURIComponent(location.hash.slice(1)),i=SUP.findIndex(s=>s.id===id);if(i>=0)fiche(i);}};
+openHash();window.addEventListener('hashchange',openHash);
+/* Léger balancement de face : ±7°, un aller-retour en 48 s. En pause au survol. */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let t=0,last=null,drawn=0,cost=0,over=false;
+  fig.addEventListener('pointerenter',()=>over=true);
+  fig.addEventListener('pointerleave',()=>over=false);
+  const tick=now=>{const dt=last==null?0:Math.min(now-last,100);last=now;
+    if(!over&&!fig.contains(document.activeElement)&&!$('dq').open){t+=dt;
+      if(now-drawn>Math.max(50,cost*2.5)){drawn=now;S.phi=.12*Math.sin(t*2*Math.PI/48000);
+        const a=performance.now();fig.innerHTML=render(false);
+        if(!labels)fig.querySelectorAll('.pin .l').forEach(g=>g.style.display='none');
+        hl(-1,false);cost=performance.now()-a;}}
+    requestAnimationFrame(tick);};
+  requestAnimationFrame(tick);
+}
+}
+</script>
+<script src="assets/noel.js" defer></script>
+</body>
+</html>
