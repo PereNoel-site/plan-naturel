@@ -10,7 +10,7 @@
 - Goodies et boutique personnalisés avec les visuels du camping (tongs, chaises, parasols, serviettes, tote bags, casquettes, gourdes, souvenirs), sur devis : https://plannaturel.fr/goodies-camping
 
 ## Tarifs (TVA non applicable, art. 293 B du CGI)
-- À partir de 200 € pour un plan 2D de petite structure, à partir d'un plan existant. Prix ferme sur devis gratuit sous 48 h. Seul le devis écrit engage Plan Naturel.
+- À partir de 300 € pour un plan 2D de petite structure, à partir d'un plan existant. Prix ferme sur devis gratuit sous 48 h. Seul le devis écrit engage Plan Naturel.
 - Estimation en ligne : https://plannaturel.fr/tarifs
 - Ce qui fait varier le prix : https://plannaturel.fr/combien-coute-plan-camping
 
@@ -46,6 +46,9 @@
 - 7 signes qu'il est temps de refaire le plan de votre camping : https://plannaturel.fr/refaire-plan-camping-signes
 - Glamping et hébergements insolites : les mettre en valeur sur le plan : https://plannaturel.fr/glamping-hebergements-insolites-plan
 - Plan de camping : les 8 informations à y faire figurer : https://plannaturel.fr/plan-camping-informations-indispensables
+
+## Version complète
+- Texte intégral des pages clés : https://plannaturel.fr/llms-full.txt
 
 ## Contact
 - Email : contact@plannaturel.fr

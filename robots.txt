@@ -1,4 +1,18 @@
 User-agent: *
 Allow: /
 
+# Moteurs de réponse IA : accès explicitement autorisé
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://plannaturel.fr/sitemap.xml

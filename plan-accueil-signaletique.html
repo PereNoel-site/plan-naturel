@@ -6,11 +6,14 @@
 <meta name="theme-color" content="#fdfcfa">
 <title>Plan de camping illustré : la signalétique espace par espace | Plan Naturel</title>
 <link rel="canonical" href="https://plannaturel.fr/plan-accueil-signaletique">
-<meta name="description" content="Plan de camping illustré interactif : un camping en coteau sur 4 paliers. Cliquez sur chaque espace, de l'entrée à la mini-ferme, pour découvrir sa signalétique. Un exemple réalisé par Plan Naturel.">
+<meta name="description" content="Exemple interactif : un camping sur 4 paliers, de l&#x27;entrée à la mini-ferme. Cliquez sur chaque espace pour voir sa signalétique.">
 <meta property="og:title" content="Plan de camping illustré interactif | Plan Naturel">
-<meta property="og:description" content="Explorez un camping en coteau sur 4 paliers : bâtiments, piscine, allées et toute la signalétique, espace par espace.">
+<meta property="og:description" content="Exemple interactif : un camping sur 4 paliers, de l&#x27;entrée à la mini-ferme. Cliquez sur chaque espace pour voir sa signalétique.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="https://plannaturel.fr/assets/plan-camping-les-varennes-detoure-1400.webp">
+  <meta property="og:site_name" content="Plan Naturel">
+  <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{color-scheme:light;--bg:light-dark(#fdfcfa,#1c1b18);--panel:light-dark(#f6f4ef,#26241f);--card:light-dark(#fff,#2e2b25);--ink:light-dark(#3b362e,#ede7dc);--muted:light-dark(#766f63,#a9a193);--line:light-dark(rgba(59,54,46,.13),rgba(237,231,220,.14));--accent:#b37c55;--accd:light-dark(#8a5e3e,#d9a07a);--sage:#4e5644}
@@ -123,6 +126,8 @@ aside{padding:14px 12px}
 .pin:hover .l,.pin.hl .l{filter:drop-shadow(0 0 5px #ffe08a) drop-shadow(0 0 2px #fff)}
 .embedded .pn-p,.embedded .pn-l{display:none!important}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://plannaturel.fr/"}, {"@type": "ListItem", "position": 2, "name": "Plans de camping", "item": "https://plannaturel.fr/plan-camping"}, {"@type": "ListItem", "position": 3, "name": "Plan de camping illustré : la signalétique espace par espace", "item": "https://plannaturel.fr/plan-accueil-signaletique"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Démo : la signalétique d'un camping espace par espace", "url": "https://plannaturel.fr/plan-accueil-signaletique", "isPartOf": {"@type": "WebSite", "url": "https://plannaturel.fr/"}, "about": {"@type": "Thing", "name": "Signalétique de camping"}, "author": {"@type": "ProfessionalService", "@id": "https://plannaturel.fr/#plan-naturel", "name": "Plan Naturel", "url": "https://plannaturel.fr/"}}</script>
 </head>
 <body>
 <script>if(window.self!==window.top)document.body.classList.add("embedded")</script>
@@ -551,7 +556,7 @@ fig.addEventListener('mouseout',e=>{const p=e.target.closest('.pin');if(p)hl(p.d
 fig.addEventListener('click',e=>{const p=e.target.closest('.pin');if(p)fiche(+p.dataset.i);});
 fig.addEventListener('keydown',e=>{const p=e.target.closest('.pin');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fiche(+p.dataset.i);}});
 const $=id=>document.getElementById(id);
-function selText(){const T=totals();let t='Demande de devis : signalétique\n\nClient : '+($('fN').value||'—')+'\nCamping : '+($('fC').value||'—')+'\nE-mail : '+($('fE').value||'—')+'\nTéléphone : '+($('fT').value||'—')+'\n';
+function selText(){const T=totals();let t='Demande de devis : signalétique\n\nClient : '+($('fN').value||'-')+'\nCamping : '+($('fC').value||'-')+'\nE-mail : '+($('fE').value||'-')+'\nTéléphone : '+($('fT').value||'-')+'\n';
   if($('fM').value)t+='\nMessage :\n'+$('fM').value+'\n';
   ZONES.forEach((z,i)=>{const its=SUP[i].items.map((it,k)=>({it,k})).filter(o=>sel.has(i+'|'+o.k));if(its.length){t+='\n'+z.n+'\n';its.forEach(o=>{const q=sel.get(i+'|'+o.k);t+='  - '+o.it[0]+' ('+o.it[2]+') × '+q+' : '+eur(price(i,o.k)*q)+' HT\n';});}});
   t+='\nSous-total : '+eur(T.sub)+' HT';if(T.d)t+='\nRemise packs (−10 %) : −'+eur(T.d)+' ('+T.lines.join(', ')+')';t+='\nTotal : '+eur(T.ht)+' HT · '+eur(T.ttc)+' TTC\n(prix indicatifs, pose non comprise)';return t;}
