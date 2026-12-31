@@ -42,7 +42,7 @@ Le magazine des Éditions Larivière pour les professionnels du plein air. En sa
 
 #### Bois Soleil
 
-231 emplacements, deux légendes : services et catégories
+Plus de 230 emplacements, deux légendes : services et catégories
 
 Plan 2D · Légende bilingue · Catégories couleur
 
@@ -439,7 +439,7 @@ Yelloh! Village Le Jard
 Plus de 800 emplacements répartis en huit secteurs
 
 Bois Soleil
-231 emplacements, deux légendes : services et catégories
+Plus de 230 emplacements, deux légendes : services et catégories
 
 Le Grand Pré
 Emplacements nus et locatifs, secteurs A à H
@@ -545,7 +545,7 @@ Yelloh! Village Le Jard
 Plus de 800 emplacements répartis en huit secteurs
 
 Bois Soleil
-231 emplacements, deux légendes : services et catégories
+Plus de 230 emplacements, deux légendes : services et catégories
 
 Un plan 3D pour votre camping ? Parlons-en.
 
@@ -622,7 +622,7 @@ Le Grand Pré
 Emplacements nus et locatifs, secteurs A à H
 
 Les Varennes
-139 emplacements, 11 catégories d'hébergements
+Près de 140 emplacements, 11 catégories d'hébergements
 
 ### Questions fréquentes
 
@@ -928,7 +928,7 @@ Yelloh! Village Le Jard
 Plus de 800 emplacements répartis en huit secteurs
 
 Les Varennes
-139 emplacements, 11 catégories d'hébergements
+Près de 140 emplacements, 11 catégories d'hébergements
 
 ---
 
@@ -1285,7 +1285,7 @@ Yelloh! Village Le Jard
 Plus de 800 emplacements répartis en huit secteurs
 
 Bois Soleil
-231 emplacements, deux légendes : services et catégories
+Plus de 230 emplacements, deux légendes : services et catégories
 
 Le Grand Pré
 Emplacements nus et locatifs, secteurs A à H
@@ -1386,7 +1386,7 @@ Yelloh! Village Le Jard
 Plus de 800 emplacements répartis en huit secteurs
 
 Bois Soleil
-231 emplacements, deux légendes : services et catégories
+Plus de 230 emplacements, deux légendes : services et catégories
 
 ### Prêt pour la saison ?
 
@@ -1973,7 +1973,7 @@ Yelloh! Village Le Jard
 Plus de 800 emplacements répartis en huit secteurs
 
 Les Varennes
-139 emplacements, 11 catégories d'hébergements
+Près de 140 emplacements, 11 catégories d'hébergements
 
 Camping Moto Dordogne
 Cabanes, cabanes de luxe et tentes au cœur des arbres, avec un espace dédié aux motards
@@ -2083,10 +2083,10 @@ Yelloh! Village Le Jard
 Plus de 800 emplacements répartis en huit secteurs
 
 Les Varennes
-139 emplacements, 11 catégories d'hébergements
+Près de 140 emplacements, 11 catégories d'hébergements
 
 Bois Soleil
-231 emplacements, deux légendes : services et catégories
+Plus de 230 emplacements, deux légendes : services et catégories
 
 ---
 
@@ -2280,7 +2280,7 @@ Ouvrez une réalisation pour voir le plan en grand et le détail du projet.
 
 Bois Soleil
 
-231 emplacements, deux légendes : services et catégories
+Plus de 230 emplacements, deux légendes : services et catégories
 
 Plan 2D
 Légende bilingue
@@ -2299,7 +2299,7 @@ Voir la réalisation Le Grand Pré →
 
 Les Varennes
 
-139 emplacements, 11 catégories d'hébergements
+Près de 140 emplacements, 11 catégories d'hébergements
 
 Plan 2D
 Double légende personnalisée
@@ -2358,7 +2358,7 @@ Voir tous les avant-après →
 
 ### Des terrains très différents, une même méthode
 
-Un village vacances de plus de 800 emplacements en Vendée, des campings familiaux de 139 et 231 emplacements, un camping pour motards niché dans les bois de Dordogne : chaque terrain a ses contraintes, mais tous suivent la même méthode, du relevé du terrain aux fichiers prêts à imprimer.
+Un village vacances de plus de 800 emplacements en Vendée, des campings familiaux d'environ 140 et 230 emplacements, un camping pour motards niché dans les bois de Dordogne : chaque terrain a ses contraintes, mais tous suivent la même méthode, du relevé du terrain aux fichiers prêts à imprimer.
 
 Par région : plan de camping en Vendée , plan de camping en Charente-Maritime et sur l'île de Ré , plan de camping en Dordogne .
 
@@ -2478,7 +2478,7 @@ Réalisation · Les Sables-d'Olonne · Vendée
 
 ## Camping Bois Soleil
 
-Un terrain de 231 emplacements où deux publics cherchent deux choses différentes : le vacancier veut trouver les sanitaires, le service réservation veut montrer ses gammes d'hébergements. Nous avons livré un plan, deux légendes.
+Un terrain de plus de 230 emplacements où deux publics cherchent deux choses différentes : le vacancier veut trouver les sanitaires, le service réservation veut montrer ses gammes d'hébergements. Nous avons livré un plan, deux légendes.
 
 Découvrir le site du Camping Bois Soleil ↗
 
@@ -2488,7 +2488,7 @@ Le plan existant avait beaucoup vieilli et ne montrait pas les infrastructures c
 
 Chaque type de mobil-home a sa propre typographie : le vacancier repère sa gamme d'un coup d'œil, sans passer par la légende. Le plan a été livré en trois semaines.
 
-231
+230+
 
 emplacements numérotés
 
@@ -2522,7 +2522,7 @@ Deuxième contrainte, réglementaire : la version affichée à l'accueil devait 
 
 Un seul tracé, redessiné allée par allée, décliné en deux légendes. La version services part à l'impression pour l'accueil et les panneaux. La version catégories accompagne les devis de séjour et la page hébergements du site.
 
-Plan 2D sur mesure, 231 emplacements numérotés
+Plan 2D sur mesure, plus de 230 emplacements numérotés
 
 Deux légendes : équipements et catégories d'hébergements
 
@@ -2555,7 +2555,7 @@ Réalisation · Île de Ré · Charente-Maritime
 
 ## Camping Les Varennes
 
-Onze catégories d'hébergements sur 139 emplacements : le double enjeu était de tout faire tenir tout en gardant chaque gamme identifiable sans avoir à revenir à la légende toutes les dix secondes.
+Onze catégories d'hébergements sur près de 140 emplacements : le double enjeu était de tout faire tenir tout en gardant chaque gamme identifiable sans avoir à revenir à la légende toutes les dix secondes.
 
 Découvrir le site du Camping Les Varennes ↗
 
@@ -2563,7 +2563,7 @@ Découvrir le site du Camping Les Varennes ↗
 
 Un camping de l'île de Ré, où la clientèle internationale impose un plan compréhensible sans lire le français : couleurs par catégorie, pictogrammes et légende bilingue.
 
-139
+≈ 140
 
 emplacements numérotés
 
@@ -2595,7 +2595,7 @@ La contrainte forte venait de la charte graphique : les couleurs de catégories 
 
 Une double légende (services d'un côté, catégories de l'autre) et une palette reprise exactement de la charte existante. Les teintes proches ont été séparées par le placement plutôt que par la couleur, pour rester lisibles à l'impression comme à l'écran.
 
-Plan 2D sur mesure, 139 emplacements numérotés
+Plan 2D sur mesure, près de 140 emplacements numérotés
 
 11 catégories d'hébergements différenciées par teinte
 
@@ -2721,7 +2721,7 @@ Voir tous les avant-après →
 
 ### Ce que montre le plan
 
-- 49 emplacements et hébergements numérotés, chacun avec son pictogramme dans la légende
+- Une cinquantaine d'emplacements et hébergements numérotés, chacun avec son pictogramme dans la légende
 
 - Une rubrique dédiée aux motards : atelier moto, parking voitures, camping-cars et remorques
 
@@ -2739,7 +2739,7 @@ Réalisation
 
 Bois Soleil
 
-231 emplacements, deux légendes : services et catégories
+Plus de 230 emplacements, deux légendes : services et catégories
 
 Voir la réalisation
 
@@ -2755,7 +2755,7 @@ Réalisation
 
 Les Varennes
 
-139 emplacements, 11 catégories d'hébergements
+Près de 140 emplacements, 11 catégories d'hébergements
 
 Voir la réalisation
 
@@ -2822,7 +2822,7 @@ Réalisation · Gresse-en-Vercors, Isère
 
 ## Camping Les 4 Saisons
 
-Un camping 3 étoiles de 90 emplacements au cœur du Vercors : emplacements nus par secteur, mobil-homes, chalets, mégapods et un espace nature réservé aux tentes.
+Un camping 3 étoiles d'environ 90 emplacements au cœur du Vercors : emplacements nus par secteur, mobil-homes, chalets, mégapods et un espace nature réservé aux tentes.
 
 Cliquez sur le plan pour l'ouvrir en grand.
 
@@ -2856,7 +2856,7 @@ Réalisation
 
 Bois Soleil
 
-231 emplacements, deux légendes : services et catégories
+Plus de 230 emplacements, deux légendes : services et catégories
 
 Voir la réalisation
 
@@ -2872,7 +2872,7 @@ Réalisation
 
 Les Varennes
 
-139 emplacements, 11 catégories d'hébergements
+Près de 140 emplacements, 11 catégories d'hébergements
 
 Voir la réalisation
 
@@ -2953,7 +2953,7 @@ Voir tous les avant-après →
 
 ### Ce que montre le plan
 
-- Des emplacements numérotés jusqu'au 59, avec les emplacements 6b et 47b
+- Des emplacements numérotés, y compris les 6b et 47b
 
 - Les services : accueil, bar, restaurant, barbecues, piscine, sanitaires, laverie, douches et boulodrome
 
@@ -2971,7 +2971,7 @@ Réalisation
 
 Bois Soleil
 
-231 emplacements, deux légendes : services et catégories
+Plus de 230 emplacements, deux légendes : services et catégories
 
 Voir la réalisation
 
@@ -2987,7 +2987,7 @@ Réalisation
 
 Les Varennes
 
-139 emplacements, 11 catégories d'hébergements
+Près de 140 emplacements, 11 catégories d'hébergements
 
 Voir la réalisation
 
